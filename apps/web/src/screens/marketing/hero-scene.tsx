@@ -148,6 +148,10 @@ export function HeroScene() {
         return () => setStep(-1);
       });
       arm();
+      // Pinning adds scroll space above the later sections, so a link like /#evaluations that
+      // landed before the pin existed now points at the wrong place. Jump to it again.
+      const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
     }
 
     return () => {
@@ -158,7 +162,7 @@ export function HeroScene() {
   }, []);
 
   return (
-    <div ref={root} id="how-it-works" className="scroll-mt-4">
+    <div ref={root} id="how-it-works" className="scroll-mt-20">
       <div data-hs-pin>
         <div className="mx-auto grid w-full max-w-wide grid-cols-[minmax(0,1fr)] gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:items-center lg:gap-16 lg:px-12">
           <ol

@@ -155,7 +155,7 @@ export function MarketingHome() {
       <section
         id="why"
         aria-labelledby="why-title"
-        className="mx-auto max-w-wide scroll-mt-4 px-6 pt-8 pb-16 lg:px-12 lg:pb-24"
+        className="mx-auto max-w-wide scroll-mt-20 px-6 pt-8 pb-16 lg:px-12 lg:pb-24"
       >
         <div className="grid max-w-[46rem] gap-4">
           <h2 id="why-title" className="text-headline lg:text-display-md">
@@ -201,7 +201,7 @@ export function MarketingHome() {
       <section
         id="review"
         aria-labelledby="review-title"
-        className="mx-auto grid max-w-content scroll-mt-4 gap-4 px-6 pt-24 lg:px-12 lg:pt-32"
+        className="mx-auto grid max-w-content scroll-mt-20 gap-4 px-6 pt-24 lg:px-12 lg:pt-32"
       >
         <h2 id="review-title" className="text-headline lg:text-display-md">
           Approve parts on evidence, then brief the next board.
@@ -342,7 +342,7 @@ function BlockSection({
   mock: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-4 py-8 md:px-6 lg:px-12">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 py-8 md:px-6 lg:px-12">
       <Reveal
         className={cn(
           "mx-auto grid max-w-wide grid-cols-[minmax(0,1fr)] gap-10 px-6 py-16 md:rounded-xl md:px-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:px-16 lg:py-24",
@@ -373,7 +373,7 @@ function CanvasSection({
 }) {
   const headingId = `${id ?? title.slice(0, 12).replace(/\W+/g, "-").toLowerCase()}-title`;
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-4 py-24 lg:py-32">
+    <section id={id} aria-labelledby={headingId} className="scroll-mt-20 py-24 lg:py-32">
       <Reveal className="mx-auto grid max-w-content grid-cols-[minmax(0,1fr)] gap-10 px-6 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <div className={cn(flip && "lg:order-2")}>
           <SectionCopy id={headingId} title={title} body={body} facts={facts} />

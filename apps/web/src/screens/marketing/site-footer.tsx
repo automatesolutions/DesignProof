@@ -26,7 +26,7 @@ const columns = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-hairline bg-canvas">
-      <div className="mx-auto grid max-w-content gap-12 px-6 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-12">
+      <div className="mx-auto grid max-w-content gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:px-12">
         <div className="grid content-start gap-4">
           <DesignProofLogo />
           <p className="max-w-[34ch] text-body-sm text-ink-muted">
@@ -57,6 +57,13 @@ export function SiteFooter() {
             <li>CSV, XLSX and XLS parts lists</li>
             <li>Altium, KiCad, OrCAD exports</li>
             <li>Electronic, mechanical, miscellaneous parts</li>
+          </ul>
+        </div>
+        <div className="grid content-start gap-3">
+          <h2 className="font-sans text-label text-ink">Install on your phone</h2>
+          <ul className="grid gap-2 text-body-sm text-ink-muted">
+            <li>iPhone: open this site in Safari, tap Share, then Add to Home Screen.</li>
+            <li>Android: open it in Chrome, tap the menu, then Install app.</li>
           </ul>
         </div>
       </div>

@@ -32,7 +32,7 @@ export function SiteHeader({ current: currentProp }: { current?: "home" | "prici
   }, [open]);
 
   return (
-    <header className="relative z-30 bg-canvas">
+    <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-content items-center gap-8 px-6 lg:px-12">
         <Link href="/" aria-label="DesignProof home" className="rounded-sm">
           <DesignProofLogo />

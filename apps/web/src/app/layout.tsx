@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Design each product against the standards it must meet: design review, parts approval and evaluation planning, tied to the product's safety and environmental standards. Assistive, not a certification body.",
   applicationName: "DesignProof",
+  appleWebApp: { capable: true, title: "DesignProof", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

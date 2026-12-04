@@ -15,7 +15,7 @@ FROM deps AS build
 COPY packages/config packages/config
 COPY packages/ui packages/ui
 COPY apps/web apps/web
-ENV NEXT_STANDALONE=1 NODE_ENV=production
+ENV NEXT_STANDALONE=1 NODE_ENV=production NEXT_PUBLIC_SITE_URL=https://designproof.dev
 RUN pnpm --filter web build
 
 FROM node:22-slim AS run

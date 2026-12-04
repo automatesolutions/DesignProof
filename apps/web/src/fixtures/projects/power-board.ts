@@ -112,7 +112,7 @@ export const demoFindings: Finding[] = [
     detail:
       "D2 (SMBJ15A-13-F) clamps the DC input. The adapter's output surge figure is not on file. Confirm D2's standoff and clamping voltages against it.",
     clauseRef: "CE EMC Annex I",
-    location: { label: "Sheet 1, D2", region: { x: 330, y: 160, w: 110, h: 140 } },
+    location: { label: "Sheet 1, D2", region: { x: 322, y: 238, w: 100, h: 64 } },
     status: "open",
     waivedReason: null,
   },
@@ -126,7 +126,7 @@ export const demoFindings: Finding[] = [
     detail:
       "J1 (10118194-0001LF) is Obsolete and Rejected in the parts list. Pick a connector and update the footprint before Rev D.",
     clauseRef: null,
-    location: { label: "Sheet 1, J1", region: { x: 60, y: 170, w: 130, h: 120 } },
+    location: { label: "Sheet 1, J1", region: { x: 80, y: 170, w: 120, h: 225 } },
     status: "open",
     waivedReason: null,
   },
@@ -140,7 +140,7 @@ export const demoFindings: Finding[] = [
     detail:
       "U5 (LM1117IMPX-3.3/NOPB) is NRND and Restricted. Compare a pin-compatible LDO, then request approval.",
     clauseRef: null,
-    location: { label: "Sheet 2, U5", region: { x: 470, y: 150, w: 150, h: 120 } },
+    location: { label: "Sheet 2, U5", region: { x: 495, y: 88, w: 135, h: 115 } },
     status: "open",
     waivedReason: null,
   },
@@ -153,7 +153,7 @@ export const demoFindings: Finding[] = [
     title: "Q3 alternate is waiting for approval",
     detail: "Q3 (IRLML6402TRPBF) is EOL. DMP2035U-7 is Pending on the parts approval board.",
     clauseRef: null,
-    location: { label: "Sheet 2, Q3", region: { x: 140, y: 300, w: 120, h: 120 } },
+    location: { label: "Sheet 2, Q3", region: { x: 205, y: 382, w: 140, h: 52 } },
     status: "open",
     waivedReason: null,
   },
