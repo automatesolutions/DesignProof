@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RevuuLogo } from "@revuu/ui/components/logo";
+import { DesignProofLogo } from "@designproof/ui/components/logo";
 import { artboards, themes, widths } from "@/artboards/registry";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -9,7 +9,7 @@ export default function ArtboardsIndex() {
       <header className="border-b border-hairline">
         <div className="mx-auto flex h-14 max-w-wide items-center justify-between px-6">
           <div className="flex items-center gap-3">
-            <RevuuLogo />
+            <DesignProofLogo />
             <span className="text-ui text-ink-muted">Artboards</span>
           </div>
           <ThemeToggle />

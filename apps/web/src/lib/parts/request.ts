@@ -82,7 +82,7 @@ export function validateRequest(request: ComparisonRequest): RequestErrors {
   return errors;
 }
 
-/** Parts with no datasheet file. Revuu fetches these from the manufacturer by MPN. */
+/** Parts with no datasheet file. DesignProof fetches these from the manufacturer by MPN. */
 export function partsToFetch(request: ComparisonRequest) {
   return [request.original, ...request.candidates].filter((p) => !p.datasheet && p.mpn);
 }

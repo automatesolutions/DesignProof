@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MarketingHome } from "@/screens/marketing/home";
 
 export const metadata: Metadata = {
-  title: { absolute: "Revuu · Hardware design and parts comparison" },
+  title: { absolute: "DesignProof · Standards-led hardware design review" },
   description:
-    "Compare an original part with up to 4 alternates from their datasheets, with a judgement and the checks to run. Hardware design in one run on your own keys.",
+    "Design each product against the standards it must meet. Review schematic, PCB and enclosure findings against their clauses, approve parts on evidence, and plan the evaluations you need.",
 };
 
 export default function HomePage() {

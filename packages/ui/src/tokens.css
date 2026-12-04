@@ -1,5 +1,5 @@
 /*
- * Revuu design tokens. Light values live in @theme; dark values override the same custom
+ * DesignProof design tokens. Light values live in @theme; dark values override the same custom
  * properties under [data-theme="dark"]. Mirrored in tokens.ts; `pnpm check:contrast` fails on drift.
  * Edit with /tweak, then `pnpm tweak:bake`.
  */
@@ -42,6 +42,8 @@
   --color-status-rejected-bg: #fde3e1;
   --color-status-pending: #3b5ba5;
   --color-status-pending-bg: #e3eaf8;
+  --color-status-neutral: #4a4f59;
+  --color-status-neutral-bg: #ece9e2;
   --color-scrim: rgb(15 17 21 / 0.55);
 
   --text-*: initial;
@@ -174,6 +176,8 @@
   --color-status-rejected-bg: #fde3e1;
   --color-status-pending: #3b5ba5;
   --color-status-pending-bg: #e3eaf8;
+  --color-status-neutral: #4a4f59;
+  --color-status-neutral-bg: #ece9e2;
   --color-scrim: rgb(15 17 21 / 0.55);
   --shadow-popover: 0 8px 24px -8px rgb(15 17 21 / 0.18), 0 2px 6px -2px rgb(15 17 21 / 0.08);
   --shadow-dialog: 0 24px 64px -16px rgb(15 17 21 / 0.28), 0 4px 12px -4px rgb(15 17 21 / 0.1);
@@ -215,6 +219,8 @@
   --color-status-rejected-bg: #351714;
   --color-status-pending: #97b3f2;
   --color-status-pending-bg: #16213a;
+  --color-status-neutral: #b0b4bc;
+  --color-status-neutral-bg: #232831;
   --color-scrim: rgb(0 0 0 / 0.65);
 
   --shadow-popover: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.4);

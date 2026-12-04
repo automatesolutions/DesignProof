@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 
 type Command = {
   id: string;
@@ -14,38 +14,99 @@ type Command = {
   hint?: string;
 };
 
-const commands: Command[] = [
-  { id: "dashboard", label: "Dashboard", group: "Go to", icon: "layout-dashboard", href: "/app" },
-  { id: "parts", label: "Parts", group: "Go to", icon: "git-compare", href: "/app/parts" },
-  { id: "design", label: "Design", group: "Go to", icon: "circuit-board", href: "/app/design" },
-  {
-    id: "compare-parts",
-    label: "Compare parts",
-    group: "Actions",
-    icon: "replace",
-    href: "/app/parts/new",
-    hint: "Original and 1 to 4 candidates",
-  },
-  {
-    id: "import-parts",
-    label: "Import parts list",
-    group: "Actions",
-    icon: "upload",
-    href: "/app/parts",
-    hint: "CSV, XLSX or XLS",
-  },
-  {
-    id: "start-design",
-    label: "Start a design",
-    group: "Actions",
-    icon: "circuit-board",
-    href: "/app/design/new",
-    hint: "One run on your own key",
-  },
-  { id: "settings", label: "Settings", group: "Actions", icon: "settings", href: "/app/settings" },
-];
+function commandsFor(projectId: string): Command[] {
+  const base = `/app/projects/${encodeURIComponent(projectId)}`;
+  return [
+    { id: "dashboard", label: "Dashboard", group: "Go to", icon: "layout-dashboard", href: "/app" },
+    {
+      id: "projects",
+      label: "Projects",
+      group: "Go to",
+      icon: "folder-kanban",
+      href: "/app/projects",
+    },
+    { id: "overview", label: "Project overview", group: "Go to", icon: "folder-open", href: base },
+    {
+      id: "standards",
+      label: "Standards map",
+      group: "Go to",
+      icon: "scale",
+      href: `${base}/standards`,
+    },
+    {
+      id: "review",
+      label: "Design review",
+      group: "Go to",
+      icon: "scan-search",
+      href: `${base}/review`,
+    },
+    { id: "design", label: "Design", group: "Go to", icon: "circuit-board", href: "/app/design" },
+    { id: "parts", label: "Parts", group: "Go to", icon: "git-compare", href: "/app/parts" },
+    {
+      id: "approvals",
+      label: "Parts approval board",
+      group: "Go to",
+      icon: "stamp",
+      href: `${base}/parts`,
+    },
+    {
+      id: "evaluations",
+      label: "Evaluation plan",
+      group: "Go to",
+      icon: "flask-conical",
+      href: `${base}/evaluations`,
+    },
+    {
+      id: "new-project",
+      label: "New project",
+      group: "Actions",
+      icon: "plus",
+      href: "/app/projects#new-project",
+      hint: "Category and target markets",
+    },
+    {
+      id: "compare-parts",
+      label: "Compare parts",
+      group: "Actions",
+      icon: "replace",
+      href: "/app/parts/new",
+      hint: "Original and 1 to 4 candidates",
+    },
+    {
+      id: "import-parts",
+      label: "Import parts list",
+      group: "Actions",
+      icon: "upload",
+      href: "/app/parts",
+      hint: "CSV, XLSX or XLS",
+    },
+    {
+      id: "start-design",
+      label: "Start a design",
+      group: "Actions",
+      icon: "circuit-board",
+      href: "/app/design/new",
+      hint: "One run on your own key",
+    },
+    {
+      id: "settings",
+      label: "Settings",
+      group: "Actions",
+      icon: "settings",
+      href: "/app/settings",
+    },
+  ];
+}
 
-export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function CommandPalette({
+  open,
+  onClose,
+  projectId,
+}: {
+  open: boolean;
+  onClose: () => void;
+  projectId: string;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -54,9 +115,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [active, setActive] = useState(0);
 
   const results = useMemo(() => {
+    const commands = commandsFor(projectId);
     const q = query.trim().toLowerCase();
     return q ? commands.filter((c) => c.label.toLowerCase().includes(q)) : commands;
-  }, [query]);
+  }, [query, projectId]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -172,8 +234,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       </div>
 
       <p className="border-t border-hairline px-4 py-2.5 text-caption font-medium text-ink-subtle">
-        MPN search arrives in a later release. Open Parts to compare an original with its
-        alternates.
+        Project pages open for the current project. MPN search arrives in a later release.
       </p>
     </dialog>
   );

@@ -1,42 +1,53 @@
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import { LinkButton } from "@/components/link-button";
-import { AlternatesMock, DesignMock, MappingMock, MechanicalMock } from "./feature-mocks";
+import { AlternatesMock, DesignMock } from "./feature-mocks";
 import { HeroScene } from "./hero-scene";
 import { Reveal } from "./reveal";
+import { EvaluationMock, StandardsMock, WorkspaceMock } from "./workspace-mocks";
 
-const jobs: { id: string; icon: IconName; title: string; body: string; note: string }[] = [
+const jobs: { id: string; icon: IconName; title: string; body: string }[] = [
   {
-    id: "#compare",
-    icon: "git-compare",
-    title: "1. Part comparison",
-    body: "Original and up to 4 candidates, electronic, mechanical or miscellaneous, judged from their datasheets on your Anthropic key.",
-    note: "Demo comparisons run today on sample part records.",
+    id: "#standards",
+    icon: "scale",
+    title: "Standards map",
+    body: "Pick the product category and target markets. DesignProof suggests the standards, and you mark each one with a reason.",
   },
   {
-    id: "#design",
-    icon: "circuit-board",
-    title: "2. Hardware design",
-    body: "One run on your own OpenAI or Astra key: KiCad schematic, KiCad PCB, Onshape enclosure and a design document.",
-    note: "The brief wizard works today. Runs that make files come later.",
+    id: "#review",
+    icon: "scan-search",
+    title: "Design review",
+    body: "Walk schematic, PCB and enclosure sheets. Each finding has a severity, a location and the clause to check.",
+  },
+  {
+    id: "#compare",
+    icon: "stamp",
+    title: "Parts approval",
+    body: "Judge candidates against the original as Drop-in, Rework or Not acceptable, then record Approved, Rejected or Restricted.",
+  },
+  {
+    id: "#evaluations",
+    icon: "flask-conical",
+    title: "Evaluation plan",
+    body: "See which evaluations are Needed, Deferred or Not needed, and why. Override any of them with your reason.",
   },
 ];
 
 const trust: { icon: IconName; title: string; body: string }[] = [
   {
-    icon: "file-spreadsheet",
-    title: "You confirm the columns",
-    body: "Revuu creates no part until you accept the column mapping.",
+    icon: "scale",
+    title: "Assistive, never a certifier",
+    body: "DesignProof suggests standards and clauses to check. Verify each against the official text with your test house.",
   },
   {
     icon: "history",
-    title: "Source on every value",
-    body: "Contacts, lifecycle, stock and price say where they came from and how old they are.",
+    title: "A reason on every decision",
+    body: "Applicability, waivers, approvals and overrides each carry the engineer's reason.",
   },
   {
     icon: "shield-check",
     title: "Nothing invented",
-    body: "When a record has no datasheet value, price or email, Revuu says so instead of filling the gap.",
+    body: "When a record has no datasheet value, price or clause, DesignProof says so instead of filling the gap.",
   },
 ];
 
@@ -48,32 +59,31 @@ const outcomes: {
   note?: string;
 }[] = [
   {
-    icon: "hourglass",
-    title: "Replace an EOL part without a redesign.",
-    body: "Put the part in your design beside up to 4 candidates. Revuu says which ones fit the board as it is, which force a board or assembly change, and which cannot replace it at all.",
+    icon: "scale",
+    title: "Know which standards apply before layout freezes.",
+    body: "The product category and target markets set the candidate standards. You mark each Applicable, Maybe or Not applicable, and the reason stays with the project.",
     example:
-      "Q3, IRLML6402TRPBF, is EOL. DMP2035U-7, SI2343CDS-T1-GE3 and AO3401A are all Drop-in.",
+      "Power board Rev C is industrial and laboratory equipment for the EU and US: IEC 61010-1 is Applicable.",
   },
   {
-    icon: "shield-check",
+    icon: "scan-search",
+    title: "Review a revision against the clauses you must check.",
+    body: "Findings sit on the sheet where the problem is, with the clause to check beside them. Resolve or waive each one, with a reason.",
+    example: "F-109: lid clearance over L1 not measured. Check IEC 61010-1 cl. 6.7.",
+  },
+  {
+    icon: "stamp",
     title: "Approve second sources with evidence QA can check.",
-    body: "A large team cannot approve a part on a hunch. Each judgement lists every spec difference against the original and the checks to run as tests, so QA reviews facts once and approves more alternates.",
-    example:
-      "DMP2035U-7 is Drop-in. Its checks start with the gate threshold at your drive voltage.",
+    body: "Each candidate lists every spec difference against the original and the checks to run. The approver records the decision and a note.",
+    example: "DMP2035U-7 is Drop-in for Q3 and Pending approval.",
     note: "Page citations for every number arrive with live datasheet reading.",
   },
   {
-    icon: "sliders-horizontal",
-    title: "Find savings in legacy products.",
-    body: "Compare the parts of a board you have built for years with newer candidates. Unit price and stock sit beside each judgement, so you see the saving and what QA must confirm before you take it.",
-    example: "AO3401A is $0.07 against a $0.38 original, with 212,000 in stock.",
-  },
-  {
-    icon: "circuit-board",
-    title: "Start a new board from one complete brief.",
-    body: "Fill the specification, PCB size, stack-up, standards and outputs once. Revuu will not run until the fields your outputs need are filled, then makes one schematic, PCB and enclosure run on your own key.",
-    example: "A 12 V to 3.3 V, 3 A buck on a 50 × 30 mm, 4-layer board, to IEC 62368-1.",
-    note: "The brief works today. Design runs that make files come later.",
+    icon: "flask-conical",
+    title: "Plan the tests you need, and record the ones you skip.",
+    body: "Suggestions follow the standards map. Not needed rows stay in the plan, so a reviewer sees what was considered and why it was declined.",
+    example:
+      "Dielectric withstand: suggested Needed, decided Not needed, because the board carries only low voltage.",
   },
 ];
 
@@ -89,37 +99,42 @@ export function MarketingHome() {
             id="hero-title"
             className="text-display-md sm:text-display-lg lg:col-span-8 xl:text-display-xl"
           >
-            Hardware design and parts comparison.
+            Design each product against the standards it must meet.
           </h1>
           <div className="grid gap-6 lg:col-span-4 lg:pb-2">
             <p className="text-body-lg text-ink-muted">
-              Compare the part in your design with up to 4 candidates from their datasheets, and get
-              a Drop-in, Rework or Not acceptable judgement for each. Or turn a complete brief into
-              one schematic, PCB and enclosure run.
+              Pick the product category and markets, and see which standards to check. Then review
+              the design against their clauses, approve parts on evidence, and leave with an
+              evaluation plan.
             </p>
             <div className="flex flex-wrap gap-3">
               <LinkButton href="/app" variant="primary" size="lg" className="max-sm:w-full">
                 Start free
               </LinkButton>
-              <LinkButton href="#how-it-works" size="lg" className="max-sm:w-full">
-                See a sample comparison
+              <LinkButton
+                href="/app/projects/power-board-rev-c"
+                size="lg"
+                className="max-sm:w-full"
+              >
+                See a sample project
               </LinkButton>
             </div>
             <p className="text-caption font-medium text-ink-subtle">
-              Demo today: comparisons run on sample part records. Datasheet reading on your own
-              Anthropic key comes later.
+              Demo today on sample data. DesignProof suggests standards and clauses; it does not
+              certify products.
             </p>
           </div>
         </div>
+        <div className="mt-12 lg:mt-16">
+          <WorkspaceMock />
+        </div>
       </section>
-
-      <HeroScene />
 
       <section aria-labelledby="jobs-title" className="mx-auto max-w-wide px-6 py-16 lg:px-12">
         <h2 id="jobs-title" className="sr-only">
-          What Revuu does
+          What DesignProof does
         </h2>
-        <ul className="grid gap-8 border-y border-hairline py-8 md:grid-cols-2 md:gap-12">
+        <ul className="grid gap-8 border-y border-hairline py-8 md:grid-cols-2 md:gap-12 xl:grid-cols-4">
           {jobs.map((job) => (
             <li key={job.id} className="grid content-start gap-3">
               <p className="flex items-center gap-3 font-display text-title">
@@ -129,10 +144,12 @@ export function MarketingHome() {
                 </a>
               </p>
               <p className="max-w-[52ch] text-body text-ink-muted">{job.body}</p>
-              <p className="text-caption font-medium text-ink-subtle">{job.note}</p>
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-caption font-medium text-ink-subtle">
+          Also: start a design from scratch in one gated run on your own model keys.
+        </p>
       </section>
 
       <section
@@ -142,11 +159,11 @@ export function MarketingHome() {
       >
         <div className="grid max-w-[46rem] gap-4">
           <h2 id="why-title" className="text-headline lg:text-display-md">
-            Change a part or start a board, with the evidence in hand.
+            Every decision tied to the standard behind it.
           </h2>
           <p className="text-body-lg text-ink-muted">
-            For hardware, component and QA engineers who replace parts in existing designs and start
-            new ones.
+            For hardware engineers who own a product end to end, the teammate who reviews their
+            work, and the approver who signs off.
           </p>
         </div>
         <ol className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12 xl:grid-cols-4 xl:gap-10">
@@ -169,47 +186,69 @@ export function MarketingHome() {
       </section>
 
       <BlockSection
-        id="import"
-        tone="bg-block-fr4"
-        title="Pick the original from your parts list."
-        body="Import the list the board was built from, then open a line to make it the original. Revuu guesses each column from its header, and you confirm the mapping before any part exists."
+        id="standards"
+        tone="bg-block-silk"
+        title="Start from the standards, not from a blank checklist."
+        body="Choose ITE and AV, household, industrial and laboratory, medical electrical or generic, and the markets you sell in. Each suggested standard comes with a reason and short clause prompts that link to findings and evaluations."
         facts={[
-          "CSV, XLSX and XLS from Altium, KiCad, OrCAD or a spreadsheet",
-          "Electronic, Mechanical or Miscellaneous from the file, never a guess",
-          "Or enter the original and candidates by MPN and maker",
+          "IEC 62368-1, IEC 61010-1, IEC 60335-1, IEC 60601-1, CE, FCC Part 15, RoHS, REACH, WEEE, UL 94, IPC and more",
+          "Clause IDs and check prompts only. Never the standard's text",
+          "Medical electrical is labeled higher risk, with limited suggestions",
         ]}
-        mock={<MappingMock />}
+        mock={<StandardsMock />}
+      />
+
+      <section
+        id="review"
+        aria-labelledby="review-title"
+        className="mx-auto grid max-w-content scroll-mt-4 gap-4 px-6 pt-24 lg:px-12 lg:pt-32"
+      >
+        <h2 id="review-title" className="text-headline lg:text-display-md">
+          Approve parts on evidence, then brief the next board.
+        </h2>
+        <p className="max-w-[60ch] text-body-lg text-ink-muted">
+          Scroll the demo: the original part, its candidates, a judgement for each, and a design
+          brief that will not run until it is complete.
+        </p>
+      </section>
+
+      <HeroScene />
+
+      <BlockSection
+        id="evaluations"
+        tone="bg-block-fr4"
+        title="An evaluation plan with its reasons."
+        body="DesignProof suggests Needed, Deferred or Not needed for each evaluation from the standards you marked. Accept the suggestion, or override it and say why. Not needed rows stay in the plan."
+        facts={[
+          "Dielectric withstand, temperature rise, abnormal operation, emissions, ESD, ingress and more",
+          "Each row links its standards and the clauses to check",
+          "Owner and status on every row",
+        ]}
+        mock={<EvaluationMock />}
       />
 
       <CanvasSection
         id="compare"
         title="Every difference, marked cell by cell."
-        body="Ratings, package dimensions and functional specs such as Vgs(th) and gate charge, compared with the original after unit normalization: 35 mΩ and 0.035 Ω match, 8 mm and 10 mm do not. Print the report or download the sheet, with the cost difference where prices exist."
-        mock={<AlternatesMock />}
-        flip
-      />
-
-      <CanvasSection
-        id="mechanical"
-        title="Screws and standoffs get the same judgement."
-        body="Thread, length, material, hex size, thread depth and torque, side by side with the original. The side-view outline shows a longer standoff at a glance."
+        body="Ratings, package dimensions and functional specs such as Vgs(th) and gate charge, compared with the original after unit normalization: 35 mΩ and 0.035 Ω match, 8 mm and 10 mm do not. Then request approval, and the approver records the decision."
         facts={[
           "Drop-in: same package, pin count and polarity, or same thread, length and material",
           "Rework: the board or assembly must change first",
           "Not acceptable: it cannot replace the original, for example the wrong polarity",
         ]}
-        mock={<MechanicalMock />}
+        mock={<AlternatesMock />}
+        flip
       />
 
       <BlockSection
         id="design"
         tone="bg-block-copper"
         title="Hardware design: one run, on your keys."
-        body="Fill the whole brief once: specification, reference designs, PCB size, stack-up, the areas that matter, enclosure size and standards. Revuu refuses to run until the fields your outputs need are filled, then shows the size and risk before you confirm."
+        body="Start from the product category, markets and standards, then fill the brief once: specification, reference designs, PCB size, stack-up, the areas that matter and enclosure size. DesignProof refuses to run until the fields your outputs need are filled, then shows the size and risk before you confirm."
         facts={[
-          "Your OpenAI or Astra key pays the model, never a Revuu key",
+          "Your OpenAI or Astra key pays the model, never a DesignProof key",
           "Only the outputs you pick: KiCad schematic, KiCad PCB with BOM, POS and Gerber, Onshape enclosure, design document",
-          "One run, no iteration: the prompt covers DRC, creepage, stack-up, thermal, EMI and enclosure fit",
+          "The brief works today. Runs that make files come later",
         ]}
         mock={<DesignMock />}
       />
@@ -218,7 +257,7 @@ export function MarketingHome() {
         <div className="mx-auto grid max-w-wide grid-cols-[minmax(0,1fr)] gap-10 bg-block-board px-6 py-16 text-on-block-board md:rounded-xl md:px-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:px-16 lg:py-24">
           <div className="grid content-start gap-6">
             <h2 id="close-title" className="text-headline sm:text-display-lg">
-              Check your next alternate in Revuu.
+              Start your next product from its standards.
             </h2>
             <p className="max-w-[46ch] text-body-lg opacity-85">
               Free for small teams. Pricing for larger teams is set before launch.

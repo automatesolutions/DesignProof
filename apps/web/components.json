@@ -15,7 +15,7 @@
     "components": "@/components",
     "hooks": "@/hooks",
     "lib": "@/lib",
-    "utils": "@revuu/ui/lib/cn",
-    "ui": "@revuu/ui/components"
+    "utils": "@designproof/ui/lib/cn",
+    "ui": "@designproof/ui/components"
   }
 }

@@ -8,7 +8,7 @@ const page = await browser.newPage({
   colorScheme: theme,
   deviceScaleFactor: target === "full" ? 1 : 2,
 });
-await page.addInitScript((t) => localStorage.setItem("revuu-theme", t), theme);
+await page.addInitScript((t) => localStorage.setItem("designproof-theme", t), theme);
 const errors = [];
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(e.message));

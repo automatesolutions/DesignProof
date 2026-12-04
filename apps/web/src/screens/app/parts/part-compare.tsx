@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@revuu/ui/components/button";
-import { DiffCell } from "@revuu/ui/components/diff-cell";
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { EmptyState, ErrorState, LoadingRegion, Skeleton } from "@revuu/ui/components/states";
-import { LifecycleBadge } from "@revuu/ui/components/status-chip";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { DiffCell } from "@designproof/ui/components/diff-cell";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { EmptyState, ErrorState, LoadingRegion, Skeleton } from "@designproof/ui/components/states";
+import { LifecycleBadge } from "@designproof/ui/components/status-chip";
+import { cn } from "@designproof/ui/lib/cn";
 import { EmptyBoardIllustration } from "@/components/illustrations";
 import { LinkButton } from "@/components/link-button";
 import {
@@ -21,6 +21,7 @@ import { categoryLabel, type Part } from "@/lib/parts/types";
 import type { SpecValue } from "@/lib/parts/units";
 import { drawingExtent, OutlineDrawing } from "./outline-drawing";
 import { CategoryTag, DemoTag, FitTag, money, number, panel } from "./parts-ui";
+import { RequestApprovals } from "./request-approvals";
 
 export type CompareState = "ready" | "loading" | "error";
 
@@ -65,7 +66,7 @@ export function PartCompare({
         <ErrorState
           headingLevel="h2"
           title="Alternates did not load."
-          description="Revuu could not read the part records. Your imported list is safe. Try again."
+          description="DesignProof could not read the part records. Your imported list is safe. Try again."
           action={
             <Button size="sm" icon="refresh-cw" onClick={onRetry}>
               Try again
@@ -78,7 +79,7 @@ export function PartCompare({
           headingLevel="h2"
           illustration={<EmptyBoardIllustration className="h-20 w-auto" />}
           title="No alternates for this MPN yet."
-          description={`Revuu has no alternate parts on record for ${part.mpn}. Pick another line, or keep this part and check its lifecycle with the vendor.`}
+          description={`DesignProof has no alternate parts on record for ${part.mpn}. Pick another line, or keep this part and check its lifecycle with the vendor.`}
           action={
             <LinkButton href="/app/parts" icon="arrow-left">
               Back to parts
@@ -87,6 +88,9 @@ export function PartCompare({
         />
       ) : null}
       {state === "ready" && comparison ? <ComparisonTable comparison={comparison} /> : null}
+      {state === "ready" && comparison ? (
+        <RequestApprovals part={part} comparison={comparison} />
+      ) : null}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AppShell } from "@/screens/app/app-shell";
 
 export const metadata: Metadata = {
-  title: { template: "%s · Revuu", default: "Dashboard" },
+  title: { template: "%s · DesignProof", default: "Dashboard" },
   robots: { index: false, follow: false },
 };
 

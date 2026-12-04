@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
 export async function setTheme(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("revuu-theme", t), theme);
+  await page.addInitScript((t) => localStorage.setItem("designproof-theme", t), theme);
 }
 
 /** WCAG 2.2 A and AA. Fails with a readable list of rule ids and targets. */

@@ -1,8 +1,8 @@
 "use client";
 
-import { Icon } from "@revuu/ui/components/icon";
-import { EmptyState, LoadingRegion, Skeleton } from "@revuu/ui/components/states";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon } from "@designproof/ui/components/icon";
+import { EmptyState, LoadingRegion, Skeleton } from "@designproof/ui/components/states";
+import { cn } from "@designproof/ui/lib/cn";
 import { EmptyBoardIllustration } from "@/components/illustrations";
 import { LinkButton } from "@/components/link-button";
 import { outputs, type DesignRun } from "@/lib/design/brief";
@@ -77,7 +77,7 @@ export function DesignOverview({ run: runProp }: { run?: DesignRun | null }) {
           headingLevel="h2"
           illustration={<EmptyBoardIllustration className="h-24 w-auto" />}
           title="No design run yet."
-          description={`A run is one model call on your key, with no iteration. Revuu collects the whole brief and refuses to run until the fields for your outputs are filled. Outputs: ${outputs.map((o) => o.label).join(", ")}.`}
+          description={`A run is one model call on your key, with no iteration. DesignProof collects the whole brief and refuses to run until the fields for your outputs are filled. Outputs: ${outputs.map((o) => o.label).join(", ")}.`}
           action={
             <LinkButton href="/app/design/new" variant="primary" icon="circuit-board">
               Start a design

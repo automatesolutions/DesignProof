@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { tweakableTokens, type TweakableToken, type TweakValues } from "@revuu/ui/tweakable";
+import { tweakableTokens, type TweakableToken, type TweakValues } from "@designproof/ui/tweakable";
 
 type Theme = "light" | "dark";
 
-const STYLE_ID = "revuu-tweaks";
+const STYLE_ID = "designproof-tweaks";
 const EMPTY: TweakValues = { light: {}, dark: {} };
 
 function currentTheme(): Theme {

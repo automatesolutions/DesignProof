@@ -15,14 +15,14 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Revuu could not read the comparison." }, { status: 400 });
+    return Response.json({ error: "DesignProof could not read the comparison." }, { status: 400 });
   }
   const comparison = cleanRequest(body);
   const errors = validateRequest(comparison);
   if (Object.keys(errors).length) {
     return Response.json(
       {
-        error: "Some parts are missing an MPN or maker. Revuu did not start a comparison.",
+        error: "Some parts are missing an MPN or maker. DesignProof did not start a comparison.",
         errors,
       },
       { status: 422 },

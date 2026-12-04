@@ -1,12 +1,12 @@
 ---
 name: design
-description: Explore Revuu screens as artboards before implementing them. Renders each screen side by side at 1440, 1024 and 390 px in light and dark themes on one canvas route, using real tokens and components with fixture data. Use when the user runs /design, asks to explore, compare or mock up a screen, or before building any new Revuu page.
+description: Explore DesignProof screens as artboards before implementing them. Renders each screen side by side at 1440, 1024 and 390 px in light and dark themes on one canvas route, using real tokens and components with fixture data. Use when the user runs /design, asks to explore, compare or mock up a screen, or before building any new DesignProof page.
 user-invocable: true
 ---
 
 # /design
 
-Artboards are real React screens rendered with Revuu tokens and fixture data, framed at fixed
+Artboards are real React screens rendered with DesignProof tokens and fixture data, framed at fixed
 widths on a single canvas. They replace static mockups: what you approve is what ships.
 
 ## Where things live
@@ -22,12 +22,12 @@ Artboard routes return 404 in production unless `ENABLE_ARTBOARDS=1`.
 
 ## Workflow
 
-1. **Brief.** Read `PRODUCT.md`, `DESIGN.md` and `/revuu-tone`. Write a three-line brief in chat:
+1. **Brief.** Read `PRODUCT.md`, `DESIGN.md` and `/designproof-tone`. Write a three-line brief in chat:
    the screen's one job, the primary action, and the states it needs (default, empty, loading,
    error, plus any domain states such as "EOL parts present").
 2. **Fixtures.** Write realistic engineering data: real-looking MPNs (e.g. `GRM155R71C104KA88D`,
    `TPS62133RGTR`), quantities, designators, prices with units. Never lorem ipsum.
-3. **Build the screen** from `@revuu/ui` primitives and tokens only. No raw hex, no ad-hoc spacing.
+3. **Build the screen** from `@designproof/ui` primitives and tokens only. No raw hex, no ad-hoc spacing.
    If a token is missing, add it to `packages/ui/src/tokens.css` and `DESIGN.md` first.
 4. **Register** the screen and its states in the registry.
 5. **Review.** Start `pnpm dev`, open `/artboards/<id>`, and screenshot the canvas in the browser.

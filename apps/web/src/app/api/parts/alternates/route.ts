@@ -21,10 +21,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Revuu could not read the request." }, { status: 400 });
+    return Response.json({ error: "DesignProof could not read the request." }, { status: 400 });
   }
   if (typeof body.mpn !== "string" || !body.mpn.trim()) {
-    return Response.json({ error: "Revuu needs an MPN to find alternates." }, { status: 400 });
+    return Response.json(
+      { error: "DesignProof needs an MPN to find alternates." },
+      { status: 400 },
+    );
   }
   const record = findRecord(body.mpn);
   const alternates = findAlternates(body.mpn);

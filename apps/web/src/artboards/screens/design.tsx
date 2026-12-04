@@ -8,6 +8,8 @@ import { NewComparison, type NewComparisonState } from "@/screens/app/parts/new-
 /** Demo brief for artboards. Every value is an example, not a real project. */
 const sampleBrief: DesignBrief = {
   ...emptyBrief(),
+  productCategoryId: "industrial-lab",
+  targetMarkets: ["eu", "us"],
   title: "Sensor hub Rev B",
   description: "Wall-mounted hub that reads 4 industrial sensors and reports over RS-485.",
   specification: "24 V DC input, 4 × 4–20 mA inputs, RS-485 half duplex, −20 to 60 °C.",
@@ -18,7 +20,7 @@ const sampleBrief: DesignBrief = {
   partLimits: "No parts under 0402. 8 mm max height on top.",
   enclosureSize: "100 × 70 × 30 mm outside",
   outputs: ["schematic", "pcb", "enclosure", "document"],
-  standards: ["IEC 62368-1", "IPC-2221"],
+  standards: ["IEC 61010-1", "CE EMC", "IPC-2221"],
   provider: "openai",
 };
 
@@ -34,6 +36,7 @@ const sampleRun: DesignRun = {
 
 export const designStates = ["empty", "last-run"] as const;
 export const wizardStates = [
+  "product",
   "project",
   "board",
   "outputs",
@@ -54,9 +57,9 @@ export function DesignArtboard({ state }: { state: string }) {
 }
 
 export function DesignWizardArtboard({ state }: { state: string }) {
-  const step = { project: 0, board: 1, outputs: 2 }[state] ?? 3;
+  const step = { product: 0, project: 1, board: 2, outputs: 3 }[state] ?? 4;
   const brief =
-    state === "project"
+    state === "product" || state === "project"
       ? emptyBrief()
       : state === "confirm-blocked"
         ? { ...sampleBrief, stackup: "" }

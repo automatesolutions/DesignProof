@@ -1,4 +1,4 @@
-import type { Lifecycle, Status } from "@revuu/ui/components/status-chip";
+import type { Lifecycle, Status } from "@designproof/ui/components/status-chip";
 
 export interface BomLine {
   id: string;

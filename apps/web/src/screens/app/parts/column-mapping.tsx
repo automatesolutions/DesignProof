@@ -1,10 +1,10 @@
 "use client";
 
 import { useId, useMemo } from "react";
-import { Button } from "@revuu/ui/components/button";
-import { Select } from "@revuu/ui/components/field";
-import { Icon } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { Select } from "@designproof/ui/components/field";
+import { Icon } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import { assignColumn, fieldLabel, partFields } from "@/lib/parts/fields";
 import { draftLines, unresolvedLines, type DraftLine } from "@/lib/parts/lines";
 import {
@@ -70,8 +70,8 @@ export function ColumnMapping({
           <h1 className="text-page-title">Confirm the columns</h1>
           <p className="text-body-sm text-ink-muted">
             <span className="mpn text-ink">{sheet.fileName}</span> has{" "}
-            {plural(sheet.rows.length, "line")}. Revuu guessed a field for each column. Nothing is
-            created until you confirm.
+            {plural(sheet.rows.length, "line")}. DesignProof guessed a field for each column.
+            Nothing is created until you confirm.
           </p>
         </div>
         {sheet.demo ? <DemoTag /> : null}
@@ -92,7 +92,7 @@ export function ColumnMapping({
         >
           <span>Column in file</span>
           <span>First values</span>
-          <span>Revuu field</span>
+          <span>DesignProof field</span>
         </div>
         <ul className="divide-y divide-hairline">
           {sheet.headers.map((header, column) => (
@@ -126,7 +126,7 @@ export function ColumnMapping({
         <div className="grid gap-1 text-body-sm" role="status" aria-live="polite">
           <p>
             {mapping.mpn === null ? (
-              "Map the MPN column to see what Revuu will create."
+              "Map the MPN column to see what DesignProof will create."
             ) : (
               <>
                 <span className="font-semibold">
@@ -223,7 +223,7 @@ function RequiredStatus({ mapping, headers }: { mapping: ColumnMapping; headers:
       field: "category",
       note:
         mapping.category === null
-          ? "Not mapped. Revuu reads the category words in the description, and you set the rest."
+          ? "Not mapped. DesignProof reads the category words in the description, and you set the rest."
           : null,
     },
   ];

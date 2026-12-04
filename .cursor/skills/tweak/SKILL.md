@@ -1,12 +1,12 @@
 ---
 name: tweak
-description: Fine-tune Revuu spacing, type and color live in the browser, then bake the chosen values into the CSS tokens and DESIGN.md. Use when the user runs /tweak, wants to adjust a token value by eye, compare token values live, or bake tweaked values into tokens.css.
+description: Fine-tune DesignProof spacing, type and color live in the browser, then bake the chosen values into the CSS tokens and DESIGN.md. Use when the user runs /tweak, wants to adjust a token value by eye, compare token values live, or bake tweaked values into tokens.css.
 user-invocable: true
 ---
 
 # /tweak
 
-A dev-only floating panel edits Revuu's CSS custom properties live. Nothing changes in source
+A dev-only floating panel edits DesignProof's CSS custom properties live. Nothing changes in source
 until you bake.
 
 ## Pieces

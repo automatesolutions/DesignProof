@@ -7,12 +7,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "Revuu: BOM import and alternate part comparison",
-    template: "%s · Revuu",
+    default: "DesignProof: standards-led hardware design review and parts approval",
+    template: "%s · DesignProof",
   },
   description:
-    "Compare an original part with its alternates from their datasheets. Replacement judgement, checks to run and cost. Hardware design in one run on your own keys.",
-  applicationName: "Revuu",
+    "Design each product against the standards it must meet: design review, parts approval and evaluation planning, tied to the product's safety and environmental standards. Assistive, not a certification body.",
+  applicationName: "DesignProof",
 };
 
 export const viewport: Viewport = {

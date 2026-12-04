@@ -12,7 +12,7 @@
 
 ## Component sources reviewed (Oct 2026)
 
-- **reactbits.dev**: MIT + Commons Clause. Allowed inside Revuu; the components themselves may not be
+- **reactbits.dev**: MIT + Commons Clause. Allowed inside DesignProof; the components themselves may not be
   resold or redistributed. No React Bits component is vendored yet; the marketing hero and logo strip
   were authored in-house because the GSAP scene is product-specific.
 - **21st.dev**: no blanket licence; each component carries its own. Vendor only components whose

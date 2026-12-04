@@ -4,6 +4,7 @@ import { cleanBrief, designPrompt, emptyBrief, validateBrief, type DesignBrief }
 
 const complete: DesignBrief = {
   ...emptyBrief(),
+  productCategoryId: "industrial-lab",
   title: "Sensor hub",
   description: "Reads 4 sensors.",
   specification: "24 V in.",
@@ -14,7 +15,7 @@ const complete: DesignBrief = {
 describe("design brief", () => {
   it("refuses an empty brief and names every missing field", () => {
     expect(Object.keys(validateBrief(emptyBrief())).sort()).toEqual(
-      ["description", "outputs", "provider", "specification", "title"].sort(),
+      ["description", "outputs", "productCategoryId", "provider", "specification", "title"].sort(),
     );
   });
 
@@ -38,12 +39,31 @@ describe("design brief", () => {
     expect(Object.keys(errors).sort()).toEqual(["stackup", "standards"]);
   });
 
+  it("starts from the product category and keeps markets and standards", () => {
+    expect(validateBrief({ ...complete, productCategoryId: null })).toEqual({
+      productCategoryId: "Choose a product category.",
+    });
+    const brief = cleanBrief({
+      productCategoryId: "medical",
+      targetMarkets: ["eu", "mars"],
+      standards: ["IEC 60601-1", "RoHS"],
+    });
+    expect(brief.productCategoryId).toBe("medical");
+    expect(brief.targetMarkets).toEqual(["eu"]);
+    expect(brief.standards).toEqual(["IEC 60601-1", "RoHS"]);
+    expect(cleanBrief({ productCategoryId: "toaster" }).productCategoryId).toBeNull();
+    const prompt = designPrompt({ ...complete, targetMarkets: ["eu", "us"] });
+    expect(prompt).toContain("Product category: Industrial and laboratory");
+    expect(prompt).toContain("Target markets: EU, US");
+    expect(prompt).toContain("do not claim certification");
+  });
+
   it("drops unknown values from untrusted input", () => {
     const brief = cleanBrief({
       title: "  Hub  ",
       outputs: ["pcb", "firmware", "pcb"],
       standards: ["IEC 62368-1", "Made up"],
-      provider: "revuu",
+      provider: "designproof",
       apiKey: "sk-should-not-survive",
     });
     expect(brief.title).toBe("Hub");

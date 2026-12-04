@@ -1,7 +1,7 @@
-import { Button } from "@revuu/ui/components/button";
-import { Input } from "@revuu/ui/components/field";
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { Input } from "@designproof/ui/components/field";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import { panel } from "./parts/parts-ui";
 
 const keys: { id: string; name: string; use: string; icon: IconName; placeholder: string }[] = [
@@ -35,8 +35,8 @@ export function Settings() {
       <div className="grid max-w-[46rem] gap-1">
         <h1 className="text-page-title">Settings</h1>
         <p className="text-body-sm text-ink-muted">
-          Your own model keys pay for comparisons and design runs. Revuu never runs a design on a
-          key that Revuu owns.
+          Your own model keys pay for comparisons and design runs. DesignProof never runs a design
+          on a key that DesignProof owns.
         </p>
       </div>
 
@@ -46,8 +46,8 @@ export function Settings() {
             Model keys
           </h2>
           <p className="text-caption font-medium text-ink-subtle">
-            Keys go to Secret Manager on Revuu&rsquo;s server. They never reach this page again, and
-            Revuu never logs them.
+            Keys go to Secret Manager on DesignProof&rsquo;s server. They never reach this page
+            again, and DesignProof never logs them.
           </p>
         </div>
         <ul className="divide-y divide-hairline">
@@ -92,8 +92,8 @@ export function Settings() {
           className="flex items-start gap-2 border-t border-hairline bg-surface px-4 py-3 text-caption font-medium text-ink-muted sm:px-5"
         >
           <Icon name="info" className="mt-px size-3.5" />
-          Key storage is not live in the demo workspace. Until it is, Revuu calls no model, so no
-          key is needed to try the comparison and the design wizard.
+          Key storage is not live in the demo workspace. Until it is, DesignProof calls no model, so
+          no key is needed to try the comparison and the design wizard.
         </p>
       </section>
     </div>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { Button } from "@revuu/ui/components/button";
-import { Icon } from "@revuu/ui/components/icon";
-import { EmptyState, ErrorState } from "@revuu/ui/components/states";
+import { Button } from "@designproof/ui/components/button";
+import { Icon } from "@designproof/ui/components/icon";
+import { EmptyState, ErrorState } from "@designproof/ui/components/states";
 import { EmptyBoardIllustration } from "@/components/illustrations";
 import { LinkButton } from "@/components/link-button";
 import { acceptedExtensions } from "@/lib/parts/messages";
@@ -85,7 +85,7 @@ export function ImportStart({
         headingLevel="h2"
         illustration={<EmptyBoardIllustration className="h-24 w-auto" />}
         title="No parts list yet."
-        description="Import a CSV or Excel file from Altium, KiCad, OrCAD, or your mechanical spreadsheet. You confirm the columns before Revuu creates any part."
+        description="Import a CSV or Excel file from Altium, KiCad, OrCAD, or your mechanical spreadsheet. You confirm the columns before DesignProof creates any part."
         action={
           <div className="grid justify-items-center gap-4">
             {picker.input}

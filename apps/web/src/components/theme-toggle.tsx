@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import {
   applyThemePreference,
   readThemePreference,

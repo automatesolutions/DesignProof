@@ -35,9 +35,9 @@ export function OgMark({ size = 56 }: { size?: number }) {
 }
 
 const chips = [
-  { label: "IRLML6402TRPBF", status: "EOL", fg: "#6235C2", bg: "#ECE5FB" },
-  { label: "DMP2035U-7", status: "Drop-in", fg: "#0F1115", bg: "#ECE9E2" },
-  { label: "HSO-M3X12-BR-NI", status: "Rework", fg: "#0F1115", bg: "#ECE9E2" },
+  { label: "IEC 61010-1", status: "Applicable", fg: "#137137", bg: "#DDF3E4" },
+  { label: "CE LVD", status: "Maybe", fg: "#7F4B00", bg: "#FFF0D1" },
+  { label: "DMP2035U-7", status: "Pending", fg: "#3B5BA5", bg: "#E3EAF8" },
 ];
 
 /** Shared Open Graph card. Title is the only per-route variable. */
@@ -65,7 +65,7 @@ export function OgCard({ title, subtitle }: { title: string; subtitle: string })
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <OgMark />
           <span style={{ fontFamily: "Cabinet Grotesk", fontSize: 40, letterSpacing: "-0.03em" }}>
-            Revuu
+            DesignProof
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 660 }}>
@@ -95,7 +95,7 @@ export function OgCard({ title, subtitle }: { title: string; subtitle: string })
         }}
       >
         <div style={{ fontSize: 22, color: "#4A4F59", marginBottom: 6 }}>
-          Alternates, side by side
+          Power board Rev C, demo
         </div>
         {chips.map((chip) => (
           <div

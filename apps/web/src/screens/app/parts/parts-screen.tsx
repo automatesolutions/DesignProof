@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { LoadingRegion, Skeleton } from "@revuu/ui/components/states";
+import { LoadingRegion, Skeleton } from "@designproof/ui/components/states";
 import {
   hasAcceptedExtension,
   importFailedDescription,

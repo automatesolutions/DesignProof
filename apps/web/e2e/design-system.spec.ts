@@ -3,7 +3,7 @@ import { expectNoAxeViolations } from "./helpers";
 
 test("design system page has no axe violations", async ({ page }) => {
   await page.goto("/design-system");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Revuu design system");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("DesignProof design system");
   await expectNoAxeViolations(page);
 });
 

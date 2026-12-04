@@ -1,4 +1,6 @@
 import { estimateTokens } from "@/lib/parts/request";
+import { findCategory, marketLabel, markets, productCategories } from "@/lib/projects/catalog";
+import type { Market, ProductCategoryId } from "@/lib/projects/types";
 
 /**
  * The hardware-design brief. One run, one output: every field is collected and checked before any
@@ -34,16 +36,26 @@ export const focusAreas: { id: FocusArea; label: string }[] = [
   { id: "emi", label: "EMI and EMC" },
 ];
 
+/** Every standard in the standards map, by designation. */
 export const standardOptions = [
   "IEC 62368-1",
-  "IEC 61010-1",
+  "IEC 60335-1",
   "IEC 60601-1",
+  "IEC 61010-1",
+  "UL 62368-1",
   "UL 94",
+  "CISPR 32",
+  "FCC Part 15",
+  "CE LVD",
+  "CE EMC",
+  "RoHS",
+  "REACH",
+  "WEEE",
+  "IP rating",
   "IPC-2221",
   "IPC-2152",
   "IPC-7351",
   "IPC-A-610",
-  "CISPR 32",
 ] as const;
 
 export const providers: { id: Provider; label: string }[] = [
@@ -52,6 +64,10 @@ export const providers: { id: Provider; label: string }[] = [
 ];
 
 export interface DesignBrief {
+  /** The project the run belongs to, when started from one. */
+  projectId: string | null;
+  productCategoryId: ProductCategoryId | null;
+  targetMarkets: Market[];
   title: string;
   description: string;
   specification: string;
@@ -72,6 +88,9 @@ export interface DesignBrief {
 }
 
 export const emptyBrief = (): DesignBrief => ({
+  projectId: null,
+  productCategoryId: null,
+  targetMarkets: [],
   title: "",
   description: "",
   specification: "",
@@ -93,24 +112,30 @@ export const emptyBrief = (): DesignBrief => ({
 export type BriefField = keyof DesignBrief;
 export type BriefErrors = Partial<Record<BriefField, string>>;
 
-/** Which wizard step owns each field, so an error can send the engineer to the right step. */
-export const fieldStep: Record<BriefField, 0 | 1 | 2> = {
-  title: 0,
-  description: 0,
-  specification: 0,
-  referenceFiles: 0,
-  referenceLinks: 0,
-  pcbSize: 1,
-  layers: 1,
-  stackup: 1,
-  focus: 1,
-  otherConstraints: 1,
-  partLimits: 1,
-  enclosureSize: 1,
-  outputs: 2,
-  standards: 2,
-  standardsNotes: 2,
-  provider: 2,
+/**
+ * Which wizard step owns each field, so an error can send the engineer to the right step. Step 0
+ * is product and standards: a run starts from the category and the standards it must meet.
+ */
+export const fieldStep: Record<BriefField, 0 | 1 | 2 | 3> = {
+  projectId: 0,
+  productCategoryId: 0,
+  targetMarkets: 0,
+  standards: 0,
+  standardsNotes: 0,
+  title: 1,
+  description: 1,
+  specification: 1,
+  referenceFiles: 1,
+  referenceLinks: 1,
+  pcbSize: 2,
+  layers: 2,
+  stackup: 2,
+  focus: 2,
+  otherConstraints: 2,
+  partLimits: 2,
+  enclosureSize: 2,
+  outputs: 3,
+  provider: 3,
 };
 
 /** Required fields for the chosen outputs. A run is refused until each one is filled. */
@@ -123,6 +148,7 @@ export function validateBrief(brief: DesignBrief): BriefErrors {
   };
   const wants = (o: DesignOutput) => brief.outputs.includes(o);
 
+  need("productCategoryId", "Choose a product category.");
   need("title", "Enter a project title.");
   need("description", "Describe what the product does.");
   need("specification", "Add the product specification.");
@@ -155,6 +181,11 @@ export function designPrompt(brief: DesignBrief) {
   const field = (label: string, value: string) => `${label}: ${value.trim() || "not given"}`;
   return [
     "Task: one production-ready hardware design run. There is no second run, so resolve every open question with a stated assumption and list it as a risk.",
+    field(
+      "Product category",
+      brief.productCategoryId ? findCategory(brief.productCategoryId).name : "",
+    ),
+    `Target markets: ${list(brief.targetMarkets.map(marketLabel), "not decided")}`,
     field("Project title", brief.title),
     field("Project description", brief.description),
     field("Product specification", brief.specification),
@@ -180,6 +211,7 @@ export function designPrompt(brief: DesignBrief) {
     "- EMI: return paths, loop areas, filtering and shielding at connectors.",
     "- Enclosure fit: board outline, mounting holes, connector cut-outs and part heights.",
     "- BOM availability: every part active, with a second source where one exists.",
+    "- Standards: for each chosen standard, list the clauses the design relies on as references to verify against the official text. Do not quote the standard and do not claim certification or compliance.",
     "Use only the reference designs, specification and standards notes provided. Cite them. Do not invent part ratings.",
   ].join("\n");
 }
@@ -198,7 +230,14 @@ function pick<T extends string>(value: unknown, allowed: readonly T[]): T[] {
 /** Coerces untrusted JSON into a brief. Unknown fields and values are dropped. */
 export function cleanBrief(input: unknown): DesignBrief {
   const b = (input ?? {}) as Record<string, unknown>;
+  const category = productCategories.find((c) => c.id === b.productCategoryId);
   return {
+    projectId: text(b.projectId, 80) || null,
+    productCategoryId: category ? category.id : null,
+    targetMarkets: pick(
+      b.targetMarkets,
+      markets.map((m) => m.id),
+    ),
     title: text(b.title, 160),
     description: text(b.description, 4000),
     specification: text(b.specification, 20000),

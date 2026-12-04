@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Button } from "@revuu/ui/components/button";
-import { DataTable, type Column } from "@revuu/ui/components/data-table";
-import { Icon } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { DataTable, type Column } from "@designproof/ui/components/data-table";
+import { Icon } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import { categoryLabel, type Category, type ImportResult, type Part } from "@/lib/parts/types";
 import { LinkButton } from "@/components/link-button";
 import { ImportError, useFilePicker, type ImportBusy } from "./import-start";

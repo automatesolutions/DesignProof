@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { TweakValues } from "@revuu/ui/tweakable";
+import type { TweakValues } from "@designproof/ui/tweakable";
 
 const tweaksFile = path.join(process.cwd(), "tweaks.json");
 const allowedName = /^--[a-z0-9-]+$/;

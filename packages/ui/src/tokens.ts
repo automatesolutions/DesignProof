@@ -35,6 +35,8 @@ export const color = {
     "status-rejected-bg": "#FDE3E1",
     "status-pending": "#3B5BA5",
     "status-pending-bg": "#E3EAF8",
+    "status-neutral": "#4A4F59",
+    "status-neutral-bg": "#ECE9E2",
     scrim: "rgb(15 17 21 / 0.55)",
   },
   dark: {
@@ -71,6 +73,8 @@ export const color = {
     "status-rejected-bg": "#351714",
     "status-pending": "#97B3F2",
     "status-pending-bg": "#16213A",
+    "status-neutral": "#B0B4BC",
+    "status-neutral-bg": "#232831",
     scrim: "rgb(0 0 0 / 0.65)",
   },
 } as const;
@@ -117,6 +121,8 @@ export const contrastPairs: ReadonlyArray<{ fg: ColorToken; bg: ColorToken; min:
   { fg: "status-eol", bg: "status-eol-bg", min: 4.5 },
   { fg: "status-rejected", bg: "status-rejected-bg", min: 4.5 },
   { fg: "status-pending", bg: "status-pending-bg", min: 4.5 },
+  { fg: "status-neutral", bg: "status-neutral-bg", min: 4.5 },
+  { fg: "status-neutral", bg: "raised", min: 4.5 },
   { fg: "status-approved", bg: "canvas", min: 4.5 },
   { fg: "status-warning", bg: "canvas", min: 4.5 },
   { fg: "status-eol", bg: "canvas", min: 4.5 },

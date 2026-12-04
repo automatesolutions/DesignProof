@@ -1,34 +1,80 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { Avatar } from "@revuu/ui/components/avatar";
-import { IconButton } from "@revuu/ui/components/button";
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { RevuuMark } from "@revuu/ui/components/logo";
-import { cn } from "@revuu/ui/lib/cn";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { Avatar } from "@designproof/ui/components/avatar";
+import { IconButton } from "@designproof/ui/components/button";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { DesignProofMark } from "@designproof/ui/components/logo";
+import { cn } from "@designproof/ui/lib/cn";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { currentUser, workspace } from "@/fixtures/dashboard";
+import { demoProject, demoProjectId } from "@/fixtures/projects/power-board";
+import { updateWorkspace, useCurrentProjectId, useWorkspace } from "@/lib/projects/store";
+import { setCurrentProject } from "@/lib/projects/workspace";
 import { CommandPalette } from "./command-palette";
 
-export type AppSection = "dashboard" | "parts" | "design" | "settings";
+export type AppSection =
+  | "dashboard"
+  | "projects"
+  | "overview"
+  | "standards"
+  | "review"
+  | "design"
+  | "parts"
+  | "evaluations"
+  | "settings";
 
-const primaryNav: { id: AppSection; label: string; icon: IconName; href: string }[] = [
+type NavItem = { id: AppSection; label: string; icon: IconName; href: string };
+
+const workspaceNav: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: "layout-dashboard", href: "/app" },
-  { id: "parts", label: "Parts", icon: "git-compare", href: "/app/parts" },
-  { id: "design", label: "Design", icon: "circuit-board", href: "/app/design" },
+  { id: "projects", label: "Projects", icon: "folder-kanban", href: "/app/projects" },
 ];
 
-const secondaryNav: { id: AppSection; label: string; icon: IconName; href: string }[] = [
+/** The current project's sections. Design is one gated run, so it stays a workspace route. */
+export function projectNav(projectId: string): NavItem[] {
+  const base = `/app/projects/${encodeURIComponent(projectId)}`;
+  return [
+    { id: "overview", label: "Overview", icon: "folder-open", href: base },
+    { id: "standards", label: "Standards", icon: "scale", href: `${base}/standards` },
+    { id: "review", label: "Review", icon: "scan-search", href: `${base}/review` },
+    { id: "design", label: "Design", icon: "circuit-board", href: "/app/design" },
+    { id: "parts", label: "Parts", icon: "git-compare", href: `${base}/parts` },
+    { id: "evaluations", label: "Evaluations", icon: "flask-conical", href: `${base}/evaluations` },
+  ];
+}
+
+const secondaryNav: NavItem[] = [
   { id: "settings", label: "Settings", icon: "settings", href: "/app/settings" },
 ];
 
-const allNav = [...primaryNav, ...secondaryNav];
+const sectionLabel: Record<AppSection, string> = {
+  dashboard: "Dashboard",
+  projects: "Projects",
+  overview: "Project overview",
+  standards: "Standards",
+  review: "Design review",
+  design: "Design",
+  parts: "Parts",
+  evaluations: "Evaluations",
+  settings: "Settings",
+};
 
-function sectionFromPath(pathname: string): AppSection {
-  const slug = pathname.split("/")[2];
-  return allNav.find((item) => item.id === slug)?.id ?? "dashboard";
+export function sectionFromPath(pathname: string): AppSection {
+  const parts = pathname.split("/");
+  const first = parts[2];
+  if (first === "projects") {
+    if (parts.length <= 3 || !parts[3]) return "projects";
+    const sub = parts[4];
+    if (sub === "standards" || sub === "review" || sub === "parts" || sub === "evaluations") {
+      return sub;
+    }
+    return "overview";
+  }
+  if (first === "parts" || first === "design" || first === "settings") return first;
+  return "dashboard";
 }
 
 export function AppShell({
@@ -48,7 +94,8 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const current = currentProp ?? sectionFromPath(pathname);
-  const title = titleProp ?? allNav.find((item) => item.id === current)?.label ?? "Dashboard";
+  const title = titleProp ?? sectionLabel[current];
+  const projectId = useCurrentProjectId() ?? demoProjectId;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(paletteOpenProp);
   const drawerRef = useRef<HTMLDialogElement>(null);
@@ -81,7 +128,7 @@ export function AppShell({
       </a>
 
       <aside className="sticky top-0 hidden h-dvh border-r border-hairline bg-surface lg:block print:hidden">
-        <Sidebar current={current} />
+        <Sidebar current={current} projectId={projectId} />
       </aside>
 
       <dialog
@@ -101,7 +148,7 @@ export function AppShell({
             className="size-11"
           />
         </div>
-        <Sidebar current={current} onNavigate={() => setDrawerOpen(false)} />
+        <Sidebar current={current} projectId={projectId} onNavigate={() => setDrawerOpen(false)} />
       </dialog>
 
       <div className="flex min-w-0 flex-col">
@@ -150,20 +197,32 @@ export function AppShell({
         </main>
       </div>
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        projectId={projectId}
+      />
     </div>
   );
 }
 
-function Sidebar({ current, onNavigate }: { current: AppSection; onNavigate?: () => void }) {
+function Sidebar({
+  current,
+  projectId,
+  onNavigate,
+}: {
+  current: AppSection;
+  projectId: string;
+  onNavigate?: () => void;
+}) {
   return (
-    <div className="flex h-full flex-col gap-6 px-3 py-3">
+    <div className="flex h-full flex-col gap-5 overflow-y-auto px-3 py-3">
       <button
         type="button"
-        className="flex h-11 items-center gap-2.5 rounded-md px-2 text-left hover:bg-raised"
+        className="flex h-11 shrink-0 items-center gap-2.5 rounded-md px-2 text-left hover:bg-raised"
         aria-label={`Workspace: ${workspace.name}. Switch workspace`}
       >
-        <RevuuMark className="size-7 text-ink" />
+        <DesignProofMark className="size-7 text-ink" />
         <span className="grid min-w-0 flex-1">
           <span className="truncate text-label">{workspace.name}</span>
           <span className="text-caption font-medium text-ink-subtle">{workspace.plan} plan</span>
@@ -172,16 +231,77 @@ function Sidebar({ current, onNavigate }: { current: AppSection; onNavigate?: ()
       </button>
 
       <nav aria-label="Workspace" className="grid gap-0.5">
-        {primaryNav.map((item) => (
+        {workspaceNav.map((item) => (
           <NavLink key={item.id} {...item} active={current === item.id} onNavigate={onNavigate} />
         ))}
       </nav>
+
+      <div className="grid gap-2">
+        <ProjectSwitcher projectId={projectId} current={current} onNavigate={onNavigate} />
+        <nav aria-label="Project" className="grid gap-0.5">
+          {projectNav(projectId).map((item) => (
+            <NavLink key={item.id} {...item} active={current === item.id} onNavigate={onNavigate} />
+          ))}
+        </nav>
+      </div>
 
       <nav aria-label="Account" className="mt-auto grid gap-0.5">
         {secondaryNav.map((item) => (
           <NavLink key={item.id} {...item} active={current === item.id} onNavigate={onNavigate} />
         ))}
       </nav>
+    </div>
+  );
+}
+
+/** Switches the current project and keeps the section you are in. */
+function ProjectSwitcher({
+  projectId,
+  current,
+  onNavigate,
+}: {
+  projectId: string;
+  current: AppSection;
+  onNavigate?: () => void;
+}) {
+  const ws = useWorkspace();
+  const router = useRouter();
+  const projects = ws?.projects ?? [demoProject];
+  const selectId = useId();
+
+  function onChange(next: string) {
+    updateWorkspace((w) => setCurrentProject(w, next));
+    const target = projectNav(next).find((item) => item.id === current);
+    // Workspace routes (Dashboard, Design, Settings) stay where they are.
+    if (target && target.id !== "design") router.push(target.href);
+    else if (current === "projects") router.push(projectNav(next)[0]!.href);
+    onNavigate?.();
+  }
+
+  return (
+    <div className="grid gap-1 px-1">
+      <label htmlFor={selectId} className="px-1 text-caption text-ink-subtle">
+        Current project
+      </label>
+      <div className="relative">
+        <select
+          id={selectId}
+          value={projectId}
+          disabled={!ws}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-9 w-full appearance-none truncate rounded-md bg-raised pr-8 pl-2.5 text-ui font-semibold text-ink shadow-[inset_0_0_0_1px_var(--color-border-input)] disabled:text-ink-muted max-lg:h-11"
+        >
+          {projects.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <Icon
+          name="chevrons-up-down"
+          className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-ink-subtle"
+        />
+      </div>
     </div>
   );
 }

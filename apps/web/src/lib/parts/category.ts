@@ -1,6 +1,6 @@
 import type { Category } from "./types";
 
-/** The only description words Revuu reads as a category. Anything else goes to the engineer. */
+/** The only description words DesignProof reads as a category. Anything else goes to the engineer. */
 export const categoryWords: Record<Category, string[]> = {
   electronic: ["resistor", "capacitor", "inductor", "mosfet", "ic", "connector"],
   mechanical: ["screw", "standoff", "spacer", "washer", "enclosure", "bracket", "heatsink"],
@@ -9,7 +9,7 @@ export const categoryWords: Record<Category, string[]> = {
 
 export function categoryFromCell(value: string | null | undefined): Category | null {
   const v = value?.trim().toLowerCase();
-  // Most ECAD exports say "Electrical"; Revuu calls the same category Electronic.
+  // Most ECAD exports say "Electrical"; DesignProof calls the same category Electronic.
   if (v === "electronic" || v === "electrical") return "electronic";
   if (v === "mechanical") return "mechanical";
   if (v === "miscellaneous" || v === "misc") return "miscellaneous";

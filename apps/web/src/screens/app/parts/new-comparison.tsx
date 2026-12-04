@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@revuu/ui/components/button";
-import { Field, Input, Textarea } from "@revuu/ui/components/field";
-import { Icon } from "@revuu/ui/components/icon";
-import { ErrorState } from "@revuu/ui/components/states";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { Field, Input, Textarea } from "@designproof/ui/components/field";
+import { Icon } from "@designproof/ui/components/icon";
+import { ErrorState } from "@designproof/ui/components/states";
+import { cn } from "@designproof/ui/lib/cn";
 import { LinkButton } from "@/components/link-button";
 import {
   emptyPart,
@@ -98,8 +98,8 @@ export function NewComparison({
           <div className="grid max-w-[60ch] gap-1">
             <h1 className="text-page-title">Compare parts</h1>
             <p className="text-body-sm text-ink-muted">
-              The original is the part in your design today. Revuu checks whether each candidate can
-              replace it, from the datasheets.
+              The original is the part in your design today. DesignProof checks whether each
+              candidate can replace it, from the datasheets.
             </p>
           </div>
           <DemoTag />
@@ -209,7 +209,7 @@ export function NewComparison({
             <span className="grid gap-0.5">
               <span className="font-semibold">Compare cost for value engineering</span>
               <span className="text-caption font-medium text-ink-subtle">
-                Uses unit prices only where a record has them. Revuu never estimates a price.
+                Uses unit prices only where a record has them. DesignProof never estimates a price.
               </span>
             </span>
           </label>
@@ -218,7 +218,7 @@ export function NewComparison({
         {state === "error" ? (
           <ErrorState
             headingLevel="h2"
-            title="Revuu could not check the comparison."
+            title="DesignProof could not check the comparison."
             description="The server did not answer. Your entries are still in the form. Try again."
             action={
               <Button size="sm" icon="refresh-cw" type="submit">
@@ -242,7 +242,7 @@ export function NewComparison({
               Check comparison
             </Button>
             <p className="text-caption font-medium text-ink-subtle">
-              Revuu checks the parts on the server. No model is called.
+              DesignProof checks the parts on the server. No model is called.
             </p>
           </div>
         ) : null}
@@ -348,7 +348,7 @@ function PartFields({
             <p className="text-caption font-medium text-ink-subtle">
               {part.datasheet
                 ? "Only the file name is kept in the demo."
-                : "No PDF? Revuu fetches the manufacturer's datasheet by MPN."}
+                : "No PDF? DesignProof fetches the manufacturer's datasheet by MPN."}
             </p>
           )}
         </div>
@@ -395,8 +395,8 @@ function ReadyPanel({ request, ready }: { request: ComparisonRequest; ready: Rea
         </LinkButton>
       </div>
       <p id="run-blocked" className="text-caption font-medium text-ink-muted">
-        Runs need your Anthropic key and datasheet reading, which are not built yet. Revuu called no
-        model and read no datasheet.
+        Runs need your Anthropic key and datasheet reading, which are not built yet. DesignProof
+        called no model and read no datasheet.
       </p>
     </section>
   );

@@ -17,13 +17,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Revuu could not read the brief." }, { status: 400 });
+    return Response.json({ error: "DesignProof could not read the brief." }, { status: 400 });
   }
   const brief = cleanBrief(body);
   const errors = validateBrief(brief);
   if (Object.keys(errors).length || !brief.provider) {
     return Response.json(
-      { error: "The brief is missing required fields. Revuu did not start a run.", errors },
+      { error: "The brief is missing required fields. DesignProof did not start a run.", errors },
       { status: 422 },
     );
   }
@@ -36,5 +36,5 @@ export async function POST(request: Request) {
     modelCalled: false,
     deliverables: brief.outputs.map((output) => ({ output, files: deliverableFiles[output] })),
   };
-  return Response.json({ run, demo: true });
+  return Response.json({ run, demo: true, modelCalled: false });
 }

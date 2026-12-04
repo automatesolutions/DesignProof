@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@revuu/ui/components/button";
-import { Field, Input, Textarea } from "@revuu/ui/components/field";
-import { Icon } from "@revuu/ui/components/icon";
-import { ErrorState, LoadingRegion, Skeleton } from "@revuu/ui/components/states";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { Field, Input, Select, Textarea } from "@designproof/ui/components/field";
+import { Icon } from "@designproof/ui/components/icon";
+import { ErrorState, LoadingRegion, Skeleton } from "@designproof/ui/components/states";
+import { cn } from "@designproof/ui/lib/cn";
 import { LinkButton } from "@/components/link-button";
 import {
   emptyBrief,
@@ -22,14 +22,36 @@ import {
   type DesignRun,
 } from "@/lib/design/brief";
 import { saveRun } from "@/lib/design/store";
+import {
+  applicabilityLabel,
+  findCategory,
+  marketLabel,
+  productCategories,
+  standards,
+  suggestApplicability,
+} from "@/lib/projects/catalog";
+import { useCurrentProjectId, useWorkspace } from "@/lib/projects/store";
+import type { ProductCategoryId } from "@/lib/projects/types";
+import { StandardsNotice } from "../projects/project-ui";
+import { MarketPicker } from "../projects/projects-screen";
 import { DemoTag, number, panel } from "../parts/parts-ui";
 import { RunResults } from "./run-results";
 
-export const steps = ["Project", "Board and enclosure", "Outputs and standards", "Confirm run"];
+export const steps = [
+  "Product and standards",
+  "Project",
+  "Board and enclosure",
+  "Outputs",
+  "Confirm run",
+];
+const confirmStep = steps.length - 1;
 
 export type WizardState = "editing" | "running" | "done" | "error";
 
 const fieldLabel: Record<BriefField, string> = {
+  projectId: "Project",
+  productCategoryId: "Product category",
+  targetMarkets: "Target markets",
   title: "Project title",
   description: "Project description",
   specification: "Product specification",
@@ -66,7 +88,7 @@ export function DesignWizard({
   const [run, setRun] = useState<DesignRun | null>(initialRun);
   const [serverErrors, setServerErrors] = useState<BriefErrors | null>(null);
   // Errors show once the engineer reaches the confirm step, so blank fields do not shout early.
-  const [showErrors, setShowErrors] = useState(initialStep === 3);
+  const [showErrors, setShowErrors] = useState(initialStep === confirmStep);
 
   const errors = serverErrors ?? validateBrief(brief);
   const shown = showErrors ? errors : {};
@@ -76,7 +98,7 @@ export function DesignWizard({
     setServerErrors(null);
   };
   const go = (next: number) => {
-    if (next === 3) setShowErrors(true);
+    if (next === confirmStep) setShowErrors(true);
     setStep(next);
     requestAnimationFrame(() => document.getElementById("step-title")?.focus());
   };
@@ -145,10 +167,11 @@ export function DesignWizard({
         <h2 id="step-title" tabIndex={-1} className="text-title outline-none">
           {steps[step]}
         </h2>
-        {step === 0 ? <ProjectStep brief={brief} errors={shown} update={update} /> : null}
-        {step === 1 ? <BoardStep brief={brief} errors={shown} update={update} /> : null}
-        {step === 2 ? <OutputsStep brief={brief} errors={shown} update={update} /> : null}
-        {step === 3 ? (
+        {step === 0 ? <ProductStep brief={brief} errors={shown} update={update} /> : null}
+        {step === 1 ? <ProjectStep brief={brief} errors={shown} update={update} /> : null}
+        {step === 2 ? <BoardStep brief={brief} errors={shown} update={update} /> : null}
+        {step === 3 ? <OutputsStep brief={brief} errors={shown} update={update} /> : null}
+        {step === confirmStep ? (
           <ConfirmStep
             brief={brief}
             missing={missing}
@@ -163,7 +186,7 @@ export function DesignWizard({
         <ErrorState
           headingLevel="h2"
           title="The run did not start."
-          description="Revuu could not reach its server. No model was called and no key was charged. Your brief is still here."
+          description="DesignProof could not reach its server. No model was called and no key was charged. Your brief is still here."
           action={
             <Button size="sm" icon="refresh-cw" onClick={() => void onRun()}>
               Try again
@@ -185,7 +208,7 @@ export function DesignWizard({
         ) : (
           <span />
         )}
-        {step < 3 ? (
+        {step < confirmStep ? (
           <Button
             variant="primary"
             iconRight="arrow-right"
@@ -236,8 +259,8 @@ function Page({ children }: { children: React.ReactNode }) {
           <div className="grid max-w-[64ch] gap-1">
             <h1 className="text-page-title">Start a design</h1>
             <p className="text-body-sm text-ink-muted">
-              One run on your own key, with no iteration. Fill the whole brief first, so the first
-              output can go to production.
+              One run on your own key, with no iteration. Start from the product category and the
+              standards it must meet, then fill the whole brief, so the first output can be used.
             </p>
           </div>
           <DemoTag />
@@ -296,6 +319,143 @@ function TextField({
         )
       }
     </Field>
+  );
+}
+
+function ProductStep(props: StepProps) {
+  const { brief, update, errors } = props;
+  const ws = useWorkspace();
+  const projectId = useCurrentProjectId();
+  const project = ws?.projects.find((p) => p.id === projectId) ?? null;
+  const category = brief.productCategoryId ? findCategory(brief.productCategoryId) : null;
+  const suggestion = (designation: string) => {
+    const standard = standards.find((s) => s.designation === designation);
+    return standard && brief.productCategoryId
+      ? suggestApplicability(standard, brief.productCategoryId, brief.targetMarkets).applicability
+      : null;
+  };
+  const suggested = standardOptions.filter((d) => suggestion(d) === "applicable");
+
+  function startFromProject() {
+    if (!ws || !project) return;
+    const applicable = ws.standardsMap
+      .filter((r) => r.projectId === project.id && r.applicability === "applicable")
+      .map((r) => ws.standards.find((s) => s.id === r.standardId)?.designation)
+      .filter((d): d is (typeof standardOptions)[number] =>
+        standardOptions.includes(d as (typeof standardOptions)[number]),
+      );
+    update({
+      projectId: project.id,
+      productCategoryId: project.productCategoryId,
+      targetMarkets: project.targetMarkets,
+      standards: applicable,
+      title: brief.title || project.name,
+      description: brief.description || project.description,
+    });
+  }
+
+  return (
+    <div className="grid gap-6">
+      <StandardsNotice />
+      {project ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface px-4 py-3">
+          <p className="text-ui text-ink">
+            {brief.projectId === project.id
+              ? `Started from ${project.name}. Its Applicable standards are chosen below.`
+              : `Start from ${project.name}: its category, markets and Applicable standards.`}
+          </p>
+          {brief.projectId !== project.id ? (
+            <Button size="sm" icon="folder-open" onClick={startFromProject} className="max-lg:h-11">
+              Use {project.name}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      <div className="grid gap-5 md:grid-cols-[18rem_minmax(0,1fr)]">
+        <Field
+          label="Product category (required)"
+          hint={category?.notes}
+          error={errors.productCategoryId}
+        >
+          {({ id, describedBy, invalid }) => (
+            <Select
+              id={id}
+              aria-describedby={describedBy}
+              aria-invalid={invalid || undefined}
+              value={brief.productCategoryId ?? ""}
+              onChange={(e) =>
+                update({ productCategoryId: (e.target.value || null) as ProductCategoryId | null })
+              }
+              className="max-lg:h-11"
+            >
+              <option value="">Choose a category</option>
+              {productCategories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                  {c.higherRisk ? " (higher risk)" : ""}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <MarketPicker
+          chosen={brief.targetMarkets}
+          onChange={(targetMarkets) => update({ targetMarkets })}
+          legend="Target markets"
+        />
+      </div>
+
+      <fieldset className="grid gap-2">
+        <legend className="mb-1 text-label">Standards to design against</legend>
+        {brief.productCategoryId ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-ui text-ink-muted">
+              {suggested.length} suggested as Applicable for this category and these markets.
+            </p>
+            <Button
+              size="sm"
+              icon="check-circle"
+              disabled={!suggested.length}
+              onClick={() =>
+                update({ standards: [...new Set([...brief.standards, ...suggested])] })
+              }
+              className="max-lg:h-11"
+            >
+              Add suggested standards
+            </Button>
+          </div>
+        ) : (
+          <p className="text-ui text-ink-muted">Choose a category to see suggestions.</p>
+        )}
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {standardOptions.map((standard) => {
+            const s = suggestion(standard);
+            return (
+              <Check
+                key={standard}
+                label={standard}
+                detail={s ? `Suggested: ${applicabilityLabel[s]}` : undefined}
+                checked={brief.standards.includes(standard)}
+                onChange={(on) =>
+                  update({
+                    standards: on
+                      ? [...brief.standards, standard]
+                      : brief.standards.filter((x) => x !== standard),
+                  })
+                }
+              />
+            );
+          })}
+        </div>
+        {errors.standards ? <FieldError message={errors.standards} /> : null}
+      </fieldset>
+      <TextField
+        {...props}
+        field="standardsNotes"
+        multiline
+        hint="Clauses that apply, insulation class, pollution degree, overvoltage category, test house notes."
+      />
+    </div>
   );
 }
 
@@ -455,33 +615,6 @@ function OutputsStep(props: StepProps) {
       </fieldset>
 
       <fieldset className="grid gap-2">
-        <legend className="mb-1 text-label">Standards to consider</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {standardOptions.map((standard) => (
-            <Check
-              key={standard}
-              label={standard}
-              checked={brief.standards.includes(standard)}
-              onChange={(on) =>
-                update({
-                  standards: on
-                    ? [...brief.standards, standard]
-                    : brief.standards.filter((s) => s !== standard),
-                })
-              }
-            />
-          ))}
-        </div>
-        {errors.standards ? <FieldError message={errors.standards} /> : null}
-      </fieldset>
-      <TextField
-        {...props}
-        field="standardsNotes"
-        multiline
-        hint="Clauses that apply, insulation class, pollution degree, overvoltage category, test house notes."
-      />
-
-      <fieldset className="grid gap-2">
         <legend className="mb-1 text-label">Key for this run (required)</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {providers.map((p) => (
@@ -506,8 +639,8 @@ function OutputsStep(props: StepProps) {
         </div>
         {errors.provider ? <FieldError message={errors.provider} /> : null}
         <p className="text-caption font-medium text-ink-subtle">
-          Your key pays the model. Revuu never runs a design on a key that Revuu owns. Keys connect
-          in Settings.
+          Your key pays the model. DesignProof never runs a design on a key that DesignProof owns.
+          Keys connect in Settings.
         </p>
       </fieldset>
     </div>
@@ -547,7 +680,7 @@ function ConfirmStep({
         <div className="grid gap-2 rounded-md bg-status-warning-bg px-4 py-3 text-status-warning">
           <p className="flex items-center gap-2 text-ui font-semibold">
             <Icon name="triangle-alert" />
-            Revuu will not run until these are filled
+            DesignProof will not run until these are filled
           </p>
           <ul className="grid gap-1 pl-6 text-ui">
             {missing.map((field) => (
@@ -573,6 +706,14 @@ function ConfirmStep({
 
       <dl className="grid gap-x-8 gap-y-4 text-ui sm:grid-cols-2">
         <Summary term="Project">{brief.title || "Not given"}</Summary>
+        <Summary term="Product category">
+          {brief.productCategoryId ? findCategory(brief.productCategoryId).name : "Not chosen"}
+        </Summary>
+        <Summary term="Target markets">
+          {brief.targetMarkets.length
+            ? brief.targetMarkets.map(marketLabel).join(", ")
+            : "Not chosen"}
+        </Summary>
         <Summary term="Outputs">
           {chosen.length ? chosen.map((o) => o.label).join(", ") : "None chosen"}
         </Summary>
@@ -603,14 +744,14 @@ function ConfirmStep({
                 {number.format(estimateBriefTokens(brief))} tokens
               </span>{" "}
               before reference files, billed to {provider ? `your ${provider.label}` : "your key"}{" "}
-              at your provider&rsquo;s rates. Output size depends on the model. Revuu shows no price
-              because model prices change.
+              at your provider&rsquo;s rates. Output size depends on the model. DesignProof shows no
+              price because model prices change.
             </span>
           </li>
           <li className="flex items-start gap-2">
             <Icon name="refresh-cw" className="mt-1 text-ink-subtle" />
             <span>
-              One run. Revuu does not iterate on the result. To change the brief, start a new
+              One run. DesignProof does not iterate on the result. To change the brief, start a new
               design.
             </span>
           </li>

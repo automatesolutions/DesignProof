@@ -1,4 +1,4 @@
-import type { Lifecycle } from "@revuu/ui/components/status-chip";
+import type { Lifecycle } from "@designproof/ui/components/status-chip";
 
 /** Demo data for the dashboard. */
 export const workspace = { name: "Demo workspace", plan: "Free" };

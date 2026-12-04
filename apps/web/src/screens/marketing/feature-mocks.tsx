@@ -1,6 +1,6 @@
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { LifecycleBadge } from "@revuu/ui/components/status-chip";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { LifecycleBadge } from "@designproof/ui/components/status-chip";
+import { cn } from "@designproof/ui/lib/cn";
 import type { PartRecord } from "@/lib/parts/compare";
 import { OutlineDrawing } from "@/screens/app/parts/outline-drawing";
 import { FitTag } from "@/screens/app/parts/parts-ui";

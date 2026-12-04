@@ -1,8 +1,10 @@
 export type ThemePreference = "light" | "dark" | "system";
 
-export const THEME_STORAGE_KEY = "revuu-theme";
+export const THEME_STORAGE_KEY = "designproof-theme";
+/** The key from before the rename. Read once as a fallback, then moved to the new key. */
+const LEGACY_THEME_STORAGE_KEY = "revuu-theme";
 
-export const themeInitScript = `(function(){try{var p=localStorage.getItem("${THEME_STORAGE_KEY}");var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()`;
+export const themeInitScript = `(function(){try{var p=localStorage.getItem("${THEME_STORAGE_KEY}");if(p===null){p=localStorage.getItem("${LEGACY_THEME_STORAGE_KEY}");if(p!==null){localStorage.setItem("${THEME_STORAGE_KEY}",p);localStorage.removeItem("${LEGACY_THEME_STORAGE_KEY}")}}var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()`;
 
 export function resolveTheme(preference: ThemePreference): "light" | "dark" {
   if (preference !== "system") return preference;
@@ -18,7 +20,7 @@ export function readThemePreference(): ThemePreference {
   }
 }
 
-const THEME_EVENT = "revuu-theme-change";
+const THEME_EVENT = "designproof-theme-change";
 
 export function applyThemePreference(preference: ThemePreference) {
   try {

@@ -110,3 +110,44 @@ export function LifecycleBadge({ lifecycle, source, age, size }: LifecycleBadgeP
     </StatusChip>
   );
 }
+
+export type ChipTone = "approved" | "warning" | "eol" | "rejected" | "pending" | "neutral";
+
+const toneStyle: Record<ChipTone, string> = {
+  approved: "bg-status-approved-bg text-status-approved",
+  warning: "bg-status-warning-bg text-status-warning",
+  eol: "bg-status-eol-bg text-status-eol",
+  rejected: "bg-status-rejected-bg text-status-rejected",
+  pending: "bg-status-pending-bg text-status-pending",
+  neutral: "bg-status-neutral-bg text-status-neutral",
+};
+
+export interface ChipProps {
+  tone: ChipTone;
+  icon: IconName;
+  children: React.ReactNode;
+  size?: "sm" | "md";
+  className?: string;
+  title?: string;
+}
+
+/**
+ * Icon plus word on a status tone, for states outside the fixed status vocabulary: standard
+ * applicability, finding severity and status, evaluation suggestions. Never color alone.
+ */
+export function Chip({ tone, icon, children, size = "md", className, title }: ChipProps) {
+  return (
+    <span
+      title={title}
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 rounded-xs font-semibold whitespace-nowrap",
+        size === "sm" ? "h-5 px-1.5 text-[0.75rem]" : "h-[1.375rem] px-2 text-label",
+        toneStyle[tone],
+        className,
+      )}
+    >
+      <Icon name={icon} className={size === "sm" ? "size-3" : "size-3.5"} />
+      {children}
+    </span>
+  );
+}

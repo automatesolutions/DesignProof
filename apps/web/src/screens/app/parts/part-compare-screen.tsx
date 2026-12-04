@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { EmptyState } from "@revuu/ui/components/states";
+import { EmptyState } from "@designproof/ui/components/states";
 import { EmptyBoardIllustration } from "@/components/illustrations";
 import { LinkButton } from "@/components/link-button";
 import type { Comparison, PartRecord } from "@/lib/parts/compare";

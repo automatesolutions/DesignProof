@@ -16,82 +16,96 @@ pnpm workspace: `apps/web`, `packages/ui`, `packages/config` (later `packages/db
 
 ## Users
 
-Engineers who keep hardware in production and must change parts in it:
+Hardware teams that design, review and keep products in production, and must show which standards
+each product was built against:
 
-- **Component engineers** who find a second source or an alternate for an EOL, NRND or
-  short-supply part, and must say whether it fits the existing board.
-- **Hardware and mechanical engineers** who own the board or assembly the part sits on, and run
-  the checks before a change is accepted.
-- **QA and purchasing** who need written evidence and a cost difference before they accept an
-  alternate part.
-- **Hardware engineers starting a new board** who want one production-usable first design from a
-  complete brief (secondary).
+- **Solo hardware engineers** (primary) who own a board or product end to end: start a project,
+  pick a product category, see which standards apply, review a schematic or PCB, approve a second
+  source, and leave with an evaluation list.
+- **Small hardware teams**, where a second person reviews findings and part approvals.
+- **Approvers** (QA, purchasing, compliance lead or a senior engineer) who read cited evidence and
+  record Approved, Rejected or Restricted with a note.
 
-Their job, in order:
+Their jobs, in order:
 
-1. Decide whether a candidate part can replace the original in an existing design, and what must be
-   checked or changed first.
-2. Less often: turn a full product brief into one schematic, PCB and enclosure deliverable.
+1. Review hardware designs (schematic, PCB, mechanical) with findings tied to a revision.
+2. Create a design from scratch: one gated run on their own keys, starting from category and
+   standards.
+3. Compare parts and run them through approval.
+4. Decide which evaluations or tests a project needs, and which it does not, with a reason.
+5. Tie all of the above to the safety and environmental standards of the product.
 
 ## Product Purpose
 
-Revuu has two functions. The first is the product.
+DesignProof builds each product's design, review, parts list and evaluation plan around the
+standards tied to that product. Full requirements: `docs/REQUIREMENTS.md`.
 
-1. **Part comparison.** The engineer gives an original part and 1 to 4 candidates (MPN, maker,
-   datasheet PDF). Revuu reads the datasheets with retrieval over the extracted pages, on the
-   engineer's own Anthropic key, and returns a side-by-side comparison with a judgement for each
-   candidate: Drop-in, Rework or Not acceptable. Every number cites a datasheet page. Each
-   judgement lists concrete checks to run. A cost comparison appears when prices exist. The report
-   prints to PDF, and the sheet and source documents download.
-2. **Hardware design.** The engineer fills in a complete brief once: project, specification,
-   reference designs, PCB size, stack-up, the constraints that matter, part size limits, enclosure
-   size, standards and the outputs they need. Revuu checks the brief is complete, shows the size and
-   risk of the run, then makes one run on the engineer's own OpenAI or Astra key. The result is only
-   what they asked for: KiCad schematic, KiCad PCB (BOM, POS, Gerber), Onshape enclosure and a
-   design document with decisions and remaining risks. There is no iteration inside the product.
+- **Projects** hold a product category, target markets and a revision.
+- **Standards map** suggests candidate standards for the category and markets. The engineer marks
+  each Applicable, Maybe or Not applicable, with a reason, and checks short clause prompts.
+- **Design review** walks schematic, PCB and mechanical artifacts and records findings with
+  severity, location and a clause citation.
+- **Design from scratch** keeps the gated brief: one run on the engineer's own OpenAI or Astra
+  key, refused until the brief is complete. Outputs: KiCad schematic, KiCad PCB (BOM, POS,
+  Gerber), Onshape enclosure, design document.
+- **Parts approval** keeps import, column mapping and the Drop-in / Rework / Not acceptable
+  comparison, and adds an approval board with an approver decision per comparison.
+- **Evaluation planner** suggests Needed, Not needed or Deferred for each evaluation from the
+  category and applicable standards; the engineer overrides with a reason.
 
-Success: an engineer can answer "can this part replace that one, and what do I check?" from
-cited datasheet evidence in one sitting, and a design run is never wasted on an incomplete brief.
+DesignProof is assistive. It is not a certification body. Every standards suggestion cites a
+clause the engineer must verify against the official standard text, and the product never says a
+design is certified or compliant.
+
+Success: an engineer can start a project, see which standards apply and why, review a design
+against them, approve a second source on evidence, and leave with a reasoned evaluation plan in
+one sitting.
 
 ## Positioning
 
-A datasheet-first replacement check that sits beside any ECAD tool, not another ECAD suite or a
-PLM. Replacement is the default question, the original is always pinned, and no number appears
-without its page. Hardware design is a secondary, gated feature that runs on the engineer's own
-model keys; Revuu does not resell model usage under its own key for design.
+Standards-led design review and parts approval that sits beside any ECAD tool, not another ECAD
+suite or a PLM. The product's standards are the spine: review findings, part approvals and the
+evaluation plan all point back to them. Design runs stay gated on the engineer's own model keys;
+DesignProof does not resell model usage under its own key.
 
 ## Operating Context
 
-- Function 1 flow: Parts > import a parts list or start a comparison > pick the original >
-  add 1 to 4 candidates with datasheets > comparison with judgement, checks and cost > print or
-  download.
-- Function 2 flow: Design > wizard (project, board and enclosure, outputs and standards) >
+- Project flow: Projects > new project (category, markets) > Standards > Review > Parts >
+  Evaluations, with Design available at any point.
+- Parts flow: Parts > import a parts list or start a comparison > pick the original > 1 to 4
+  candidates > judgement, checks and cost > request approval > approver records a decision.
+- Design flow: Design > wizard (product and standards, project, board and enclosure, outputs) >
   confirm one run with its size and risk > results with downloads per output.
-- Categories: electronic, mechanical, miscellaneous. Electronic follows the `/compare-parts`
-  method; mechanical and miscellaneous follow `/compare-mech-parts`.
-- Engineers live in dense data: BOM tables, MPNs, designators, datasheets, parametric specs.
-  Keyboard use is common.
+- Categories of parts: electronic, mechanical, miscellaneous.
+- Engineers live in dense data: BOM tables, MPNs, designators, clause IDs, datasheets. Keyboard use
+  is common.
 - Model keys belong to the engineer and stay server-side (Secret Manager). They are never sent to
   the client and never logged.
 - Parts data from Mouser and DigiKey is planned; distributor daily quotas are a hard constraint.
 
 ## Capabilities and Constraints
 
-- Today (M0): marketing, design system, app shell, BOM import and demo comparisons on sample part
-  records, and a design wizard that validates inputs and builds the prompt without calling a model.
-- Later: datasheet extraction and RAG, key storage, live comparison runs, printable reports from
-  real datasheets, and design runs that return real KiCad and Onshape files.
+- Today (M1 demo): marketing, design system, project-centric app shell, standards map, design
+  review, parts import and approval board, evaluation planner, and a design wizard that validates
+  inputs and builds the prompt without calling a model. All on fixtures and sessionStorage.
+- Later: datasheet extraction and RAG, key storage, live model runs, printable reports, real KiCad
+  and Onshape files, Gerber and STEP viewers, licensed standards text, Supabase persistence and
+  multi-user review, Stripe.
+- Standards applicability words: Applicable, Maybe, Not applicable. Evaluation suggestions:
+  Needed, Not needed, Deferred. Finding severity: Error, Warning, Note.
 - Replacement judgement words: Drop-in, Rework, Not acceptable.
 - Status words: Approved, Pending, Warning, NRND, EOL, Obsolete, Rejected, Restricted, Proposed.
 - Never invent prices, stock or datasheet numbers. Missing values are shown as missing.
-- Undecided: pricing amounts, any Revuu fee on design runs, data residency region.
+- Never claim certification or compliance. Never show copyrighted standard text.
+- Undecided: pricing amounts, any DesignProof fee on design runs, data residency region.
 
 ## Brand Commitments
 
-- Name: Revuu (always this casing).
+- Name: DesignProof (one word, capital D and P).
 - Inspired by the editorial confidence of figma.com, but with a distinct identity: no Figma logo,
   brand assets, icons, fonts or copy.
-- Voice: `/revuu-tone` skill (plain engineering language, one idea per screen, no AI filler).
+- Voice: `/designproof-tone` skill (plain engineering language, one idea per screen, no AI filler,
+  assistive standards language).
 
 ## Evidence on Hand
 
@@ -100,12 +114,14 @@ them; use clearly marked placeholders.
 
 ## Product Principles
 
-1. The original is the reference. Every candidate is judged against the design it must fit.
-2. Every number has a source page. Missing is shown as missing, never estimated.
-3. A judgement comes with the checks that prove it, written as tests an engineer can run.
-4. Dense, not cluttered: engineers prefer more data per screen when it is aligned and scannable.
-5. Expensive runs happen once, and only on a complete brief.
-6. Data shows its source and age; never present stale distributor data as live.
+1. The product's standards are the spine. Every finding, approval and evaluation points back to
+   them, and every standards result says to verify the official text.
+2. The original is the reference. Every candidate is judged against the design it must fit.
+3. Every number has a source page. Missing is shown as missing, never estimated.
+4. A judgement comes with the checks that prove it, written as tests an engineer can run.
+5. Dense, not cluttered: engineers prefer more data per screen when it is aligned and scannable.
+6. Expensive runs happen once, and only on a complete brief.
+7. Data shows its source and age; never present stale distributor data as live.
 
 ## Accessibility & Inclusion
 

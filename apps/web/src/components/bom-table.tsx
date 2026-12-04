@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { DataTable, type Column } from "@revuu/ui/components/data-table";
-import { LifecycleBadge, StatusChip } from "@revuu/ui/components/status-chip";
-import { Button } from "@revuu/ui/components/button";
+import { DataTable, type Column } from "@designproof/ui/components/data-table";
+import { LifecycleBadge, StatusChip } from "@designproof/ui/components/status-chip";
+import { Button } from "@designproof/ui/components/button";
 import type { BomLine } from "@/fixtures/bom";
 
 const number = new Intl.NumberFormat("en-US");

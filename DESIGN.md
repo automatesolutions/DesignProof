@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: Revuu
-description: "Lab bench, not boardroom. A warm-white, graphite-ink editorial frame for datasheet part comparison and hardware design: confident Cabinet Grotesk display type, calm Satoshi UI text, and large color-block panels drawn from PCB materials (solder mask, FR4, silkscreen, copper, board navy). Marketing pages tell the story in blocks; the app is dense, aligned and quiet, with status carried by icon + label chips."
+name: DesignProof
+description: "Lab bench, not boardroom. A warm-white, graphite-ink editorial frame for standards-led hardware design review, parts approval and evaluation planning: confident Cabinet Grotesk display type, calm Satoshi UI text, and large color-block panels drawn from PCB materials (solder mask, FR4, silkscreen, copper, board navy). Marketing pages tell the story in blocks; the app is dense, aligned and quiet, with status carried by icon + label chips."
 
 colors:
   canvas: "#FBFAF7"
@@ -37,6 +37,8 @@ colors:
   status-rejected-bg: "#FDE3E1"
   status-pending: "#3B5BA5"
   status-pending-bg: "#E3EAF8"
+  status-neutral: "#4A4F59"
+  status-neutral-bg: "#ECE9E2"
   dark-canvas: "#0E1014"
   dark-surface: "#161920"
   dark-raised: "#1D2129"
@@ -56,6 +58,8 @@ colors:
   dark-status-rejected-bg: "#351714"
   dark-status-pending: "#97B3F2"
   dark-status-pending-bg: "#16213A"
+  dark-status-neutral: "#B0B4BC"
+  dark-status-neutral-bg: "#232831"
 
 typography:
   display-xl:
@@ -322,7 +326,7 @@ components:
     offset: 2px
 ---
 
-# Revuu design system
+# DesignProof design system
 
 Source of truth for tokens is `packages/ui/src/tokens.css` (CSS custom properties), mirrored in
 `packages/ui/src/tokens.ts` for tooling. `pnpm check:contrast` fails CI when the two drift or when
@@ -349,9 +353,9 @@ and figma.com (Oct 2026). Inspiration only: no Figma logo, assets, icons, fonts 
   color-block sections, black marquee strip, dense footer.
 - **Motion:** not documented beyond lazy scroll reveals.
 
-## 2. What Revuu keeps, and what it changes
+## 2. What DesignProof keeps, and what it changes
 
-| Kept from the reference                     | Revuu's own move                                                                    |
+| Kept from the reference                     | DesignProof's own move                                                              |
 | ------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Monochrome core with color blocks for story | Warm white `#FBFAF7` and graphite `#0F1115`, never pure black and white             |
 | One saturated accent, used rarely           | Copper `#A84B17` for links and focus, from PCB copper                               |
@@ -415,8 +419,30 @@ Status is never color alone: every chip carries an icon and its exact word.
 | EOL / Obsolete   | `hourglass`      | `#6235C2`      | `#ECE5FB`        | `#BFA6F7`      | `#241A3D`       |
 | Rejected         | `circle-x`       | `#B42318`      | `#FDE3E1`        | `#FF8F85`      | `#351714`       |
 | Pending          | `circle-dashed`  | `#3B5BA5`      | `#E3EAF8`        | `#97B3F2`      | `#16213A`       |
+| Neutral          | per state        | `#4A4F59`      | `#ECE9E2`        | `#B0B4BC`      | `#232831`       |
 | Restricted (AVL) | `lock`           | warning colors | warning colors   | warning colors | warning colors  |
 | Proposed (AVL)   | `circle-dot`     | pending colors | pending colors   | pending colors | pending colors  |
+
+### State chips for standards, review and evaluations (added 2026-12-03)
+
+These reuse the status tones through the `Chip` primitive (`@designproof/ui/components/status-chip`).
+Only `status-neutral` and `status-neutral-bg` are new tokens. Every chip pairs an icon with its word.
+
+| Domain                 | Word           | Tone     | Icon (Lucide)     |
+| ---------------------- | -------------- | -------- | ----------------- |
+| Standard applicability | Applicable     | approved | `circle-check`    |
+|                        | Maybe          | warning  | `circle-help`     |
+|                        | Not applicable | neutral  | `circle-minus`    |
+| Finding severity       | Error          | rejected | `octagon-alert`   |
+|                        | Warning        | warning  | `triangle-alert`  |
+|                        | Note           | neutral  | `info`            |
+| Finding status         | Open           | pending  | `circle-dashed`   |
+|                        | Waived         | neutral  | `circle-slash`    |
+|                        | Resolved       | approved | `circle-check`    |
+| Evaluation suggestion  | Needed         | pending  | `clipboard-check` |
+| and decision           | Deferred       | warning  | `calendar-clock`  |
+|                        | Not needed     | neutral  | `circle-minus`    |
+|                        | Not decided    | neutral  | `circle-dashed`   |
 
 EOL uses violet, not red, because a lifecycle state is a fact about a part, while Rejected is a
 decision by the team. The two must never be confused at a glance.
@@ -491,8 +517,14 @@ More space above a heading than below it. No tracking tighter than -0.03em.
 | ChecklistItem             | Status chip, title, assignee avatar, comment count; expands inline.                                                                                                                                                                                                       |
 | SignoffGate               | List of required reviews with status; primary action disabled with the reason written beside it until all are approved.                                                                                                                                                   |
 | EmptyState                | Sunken frame, simple SVG diagram, headline, one sentence, one primary action.                                                                                                                                                                                             |
-| ErrorState                | Says what failed, what Revuu does next (retry time), and one action. Shows data age when stale data is still visible.                                                                                                                                                     |
+| ErrorState                | Says what failed, what DesignProof does next (retry time), and one action. Shows data age when stale data is still visible.                                                                                                                                               |
 | Skeleton                  | Surface-colored blocks matching the final layout, shimmer disabled under reduced motion.                                                                                                                                                                                  |
+| ProjectSwitcher           | Top of the sidebar under the workspace. Native `select` styled as a 44 px (touch) / 36 px row with the project name and revision; "All projects" link beside it. Changing it keeps the current section.                                                                   |
+| StandardsNotice           | Sunken strip with `scale` icon: "DesignProof suggests standards and clauses to check. It is not a certification body. Verify every clause against the official standard text." Sits above the fold on every standards result, review findings panel and evaluation plan.  |
+| StandardsTable            | One row per standard: designation (mono), domain, applicability segmented control (Applicable, Maybe, Not applicable), reason, clause count. Row expands to clause checks with links to findings and evaluations. "No clause mapped yet" when empty.                      |
+| ReviewWorkspace           | Split view: artifact list and sheet tabs above an SVG viewer (left), findings panel (right, 24 rem). Below `lg` the viewer stacks above the findings. Finding locations are numbered pins with a dashed region; the selected pin uses the accent. No animation.           |
+| ApprovalBoard             | Dense table grouped by Proposed, Pending, Approved, Rejected, Restricted (filter chips above). A row opens a side panel with the judgement, checks, differing values (missing shown as missing) and the decision form.                                                    |
+| EvaluationMatrix          | Table: evaluation, method, suggestion chip, decision chip, reason (suggested reason plus override reason), linked standards (mono), owner, status. Not needed rows stay visible. Override opens an inline form with a required reason.                                    |
 | CommandPalette            | Level 2 elevation, 640 px wide, opens with Ctrl/Cmd+K.                                                                                                                                                                                                                    |
 
 ## 7. Iconography and illustration
@@ -502,7 +534,10 @@ More space above a heading than below it. No tracking tighter than -0.03em.
   20 px default. Never mix packs, never emoji or Unicode glyphs as icons.
 - Logos, diagrams and illustrations are authored SVG: crisp geometry (board outlines, traces, pads,
   checklists), no sketch effects, no fake 3D.
-- The Revuu mark: a rounded board outline with a single check-shaped trace ending in a via.
+- The DesignProof mark (`DesignProofMark`, wordmark `DesignProofLogo`): a rounded board outline
+  with a single check-shaped trace ending in a via. The trace color is `--dp-mark-trace`.
+- Artifact previews (schematic sheets, PCB, enclosure) and standard-domain marks are authored SVG
+  in `apps/web/src/components/artifact-sheets.tsx`, drawn from tokens.
 
 ## 8. Accessibility
 
@@ -531,11 +566,13 @@ More space above a heading than below it. No tracking tighter than -0.03em.
 
 ## 10. Copy rules
 
-Full rules live in the `/revuu-tone` skill. The short version:
+Full rules live in the `/designproof-tone` skill. The short version:
 
 - One idea per screen. The heading states the screen's one job.
 - Plain engineering language: BOM line, MPN, revision, sign-off, NRND, EOL.
-- Buttons name the action: "Import BOM", "Request review", "Sign off Rev B".
+- Buttons name the action: "Import parts list", "Request approval", "Mark not applicable".
+- Standards results always carry the verify notice and a clause reference or "No clause mapped
+  yet". Never say certified, compliant or approved by a notified body.
 - No AI filler: no "seamless", "powerful", "next-generation", "supercharge", "unlock", "elevate".
 - No invented proof: no fake customers, logos, quotes or numbers. Placeholders are labeled.
 - Errors: what failed, what happens next, what you can do.
@@ -544,7 +581,17 @@ Full rules live in the `/revuu-tone` skill. The short version:
 Category research (Oct 2026): Altium 365 leads with an aspirational line ("Design the future with
 Altium 365"); Flux leads with verb + object + offer ("Design PCBs with AI. Free to start."); Arena PLM
 and SiliconExpert lead with category labels and enterprise phrases; Octopart makes the search box the
-hero. Revuu takes the direct pattern: task + object, real product above the fold, free start.
+hero. DesignProof takes the direct pattern: task + object, real product above the fold, free start.
+
+Update 2026-12-03 (public pages fetched; Cadence and Octopart refused the request): Altium 365
+heads its page with the product name ("Altium 365 Platform") and mixes one direct line ("Lead
+hardware teams with tools that connect design to manufacturing") with filler. Siemens Xpedition
+Enterprise uses the product name, an enterprise subhead and a photo of an engineer, not the
+product. Duro ("Your hardware tech stack starts with Duro") and OpenBOM ("Collaborative Workspace
+Platform for PDM, PLM, Inventory, & Procurement") put direct task lines below the fold ("Get
+procurement right", "Manage POs, RFQs and Inventory") and lean on "digital thread". None showed
+the product above the fold. DesignProof's hero: "Design each product against the standards it must
+meet.", with the review workspace drawn in the hero.
 
 ## 11. Responsive
 
@@ -576,5 +623,7 @@ Don't:
 ## 13. Known gaps
 
 - Release report PDF typography is pending ITF confirmation (see section 4).
-- Gerber and STEP viewer styling is not designed yet (post-launch decision).
+- Gerber and STEP viewers do not exist. The review viewer shows authored SVG sheets with
+  highlighted regions only (post-launch decision).
+- Standards text is not licensed. Clause checks carry short IDs, titles and prompts only.
 - Data visualization palette (price history, stock trends) is not defined yet; due in M4.

@@ -9,12 +9,20 @@ for (const theme of ["light", "dark"] as const) {
       await page.goto("/");
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        "Hardware design and parts comparison.",
+        "Design each product against the standards it must meet.",
       );
       await expect(page.getByRole("link", { name: "Start free" }).first()).toHaveAttribute(
         "href",
         "/app",
       );
+      await expect(page.getByRole("link", { name: "See a sample project" })).toHaveAttribute(
+        "href",
+        "/app/projects/power-board-rev-c",
+      );
+      await expect(
+        page.getByRole("img", { name: /Simplified demo drawing/ }).first(),
+      ).toBeVisible();
+      await expect(page.getByText(/certified|compliant/i)).toHaveCount(0);
       await expectNoHorizontalScroll(page);
       await expectNoAxeViolations(page);
     });
@@ -50,11 +58,11 @@ test("feature sections are readable with JavaScript disabled", async ({ browser 
     page.getByRole("heading", { name: "Every difference, marked cell by cell." }),
   ).toBeVisible();
   for (const name of [
-    "Change a part or start a board, with the evidence in hand.",
-    "Replace an EOL part without a redesign.",
+    "Every decision tied to the standard behind it.",
+    "Know which standards apply before layout freezes.",
     "Approve second sources with evidence QA can check.",
-    "Find savings in legacy products.",
-    "Start a new board from one complete brief.",
+    "Start from the standards, not from a blank checklist.",
+    "An evaluation plan with its reasons.",
     "Hardware design: one run, on your keys.",
   ]) {
     await expect(page.getByRole("heading", { name })).toBeVisible();

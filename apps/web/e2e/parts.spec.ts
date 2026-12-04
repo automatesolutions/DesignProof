@@ -108,7 +108,7 @@ test("a PDF is rejected with the parts list message", async ({ page, request }) 
     mimeType: "application/pdf",
     buffer: Buffer.from("%PDF-1.7\n"),
   });
-  await expect(page.getByText("Revuu reads a CSV or Excel parts list.")).toBeVisible();
+  await expect(page.getByText("DesignProof reads a CSV or Excel parts list.")).toBeVisible();
   await expect(
     page.getByText("Export it from Altium, KiCad, OrCAD, or your mechanical spreadsheet."),
   ).toBeVisible();
@@ -122,7 +122,7 @@ test("a PDF is rejected with the parts list message", async ({ page, request }) 
   });
   expect(response.status()).toBe(415);
   expect((await response.json()).error).toBe(
-    "Revuu reads a CSV or Excel parts list. Export it from Altium, KiCad, OrCAD, or your mechanical spreadsheet.",
+    "DesignProof reads a CSV or Excel parts list. Export it from Altium, KiCad, OrCAD, or your mechanical spreadsheet.",
   );
 });
 
@@ -194,6 +194,6 @@ test("a new comparison checks every part before it can run", async ({ page }) =>
     page.getByRole("heading", { name: "The comparison is complete and ready to run" }),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Run comparison" })).toBeDisabled();
-  await expect(page.getByText("Revuu called no model and read no datasheet.")).toBeVisible();
+  await expect(page.getByText("DesignProof called no model and read no datasheet.")).toBeVisible();
   await expectNoAxeViolations(page);
 });

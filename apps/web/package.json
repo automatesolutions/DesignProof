@@ -11,9 +11,9 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@revuu/ui": "workspace:*",
+    "@designproof/ui": "workspace:*",
     "gsap": "^3.15.0",
-    "next": "16.4.3",
+    "next": "16.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
@@ -28,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

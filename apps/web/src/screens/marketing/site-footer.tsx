@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { RevuuLogo } from "@revuu/ui/components/logo";
+import { DesignProofLogo } from "@designproof/ui/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const columns = [
   {
     title: "Product",
     links: [
-      { href: "/#why", label: "Why Revuu" },
-      { href: "/#compare", label: "Part comparison" },
-      { href: "/#mechanical", label: "Mechanical parts" },
+      { href: "/#why", label: "Why DesignProof" },
+      { href: "/#standards", label: "Standards map" },
+      { href: "/#review", label: "Review and approval" },
+      { href: "/#evaluations", label: "Evaluation plan" },
       { href: "/#design", label: "Hardware design" },
       { href: "/pricing", label: "Pricing" },
     ],
@@ -27,10 +28,10 @@ export function SiteFooter() {
     <footer className="border-t border-hairline bg-canvas">
       <div className="mx-auto grid max-w-content gap-12 px-6 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-12">
         <div className="grid content-start gap-4">
-          <RevuuLogo />
+          <DesignProofLogo />
           <p className="max-w-[34ch] text-body-sm text-ink-muted">
-            Alternate part comparison against the original, from datasheets. Hardware design in one
-            run on your own keys.
+            Standards-led hardware design review, parts approval and evaluation planning. Assistive:
+            verify every clause against the official text.
           </p>
         </div>
         {columns.map((column) => (
@@ -51,17 +52,17 @@ export function SiteFooter() {
           </nav>
         ))}
         <div className="grid content-start gap-3">
-          <h2 className="font-sans text-label text-ink">Parts</h2>
+          <h2 className="font-sans text-label text-ink">Works with</h2>
           <ul className="grid gap-2 text-body-sm text-ink-muted">
-            <li>Electronic, mechanical, miscellaneous</li>
             <li>CSV, XLSX and XLS parts lists</li>
             <li>Altium, KiCad, OrCAD exports</li>
+            <li>Electronic, mechanical, miscellaneous parts</li>
           </ul>
         </div>
       </div>
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-4 border-t border-hairline px-6 py-6 lg:px-12">
         <p className="text-caption font-medium text-ink-subtle">
-          © 2026 Revuu. Altium, KiCad, OrCAD and Onshape are trademarks of their owners.
+          © 2026 DesignProof. Altium, KiCad, OrCAD and Onshape are trademarks of their owners.
         </p>
         <ThemeToggle />
       </div>

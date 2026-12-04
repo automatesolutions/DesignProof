@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
-  transpilePackages: ["@revuu/ui"],
+  transpilePackages: ["@designproof/ui"],
   // The demo parts list is read from disk by these route handlers.
   outputFileTracingIncludes: {
     "/api/parts/import": ["./src/fixtures/parts/*.{csv,xlsx}"],

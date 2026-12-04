@@ -1,6 +1,6 @@
-import { Button } from "@revuu/ui/components/button";
-import { Icon } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Button } from "@designproof/ui/components/button";
+import { Icon } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import { LinkButton } from "@/components/link-button";
 import { outputs, providers, type DesignRun } from "@/lib/design/brief";
 import { number, panel } from "../parts/parts-ui";
@@ -25,9 +25,10 @@ export function RunResults({ run }: { run: DesignRun }) {
           {run.title}: brief accepted, no files made
         </h2>
         <p className="max-w-[72ch] text-body-sm text-ink-muted">
-          Revuu checked the brief and built a prompt of about {number.format(run.promptTokens)}{" "}
-          tokens for {provider?.label ?? "your key"}. No model was called, because design generation
-          is not built yet. When it is, the files below appear here once, from a single run.
+          DesignProof checked the brief and built a prompt of about{" "}
+          {number.format(run.promptTokens)} tokens for {provider?.label ?? "your key"}. No model was
+          called, because design generation is not built yet. When it is, the files below appear
+          here once, from a single run.
         </p>
         <p className="text-caption font-medium text-ink-subtle">
           {when.format(new Date(run.createdAt))} · run{" "}

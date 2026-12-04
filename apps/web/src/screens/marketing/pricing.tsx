@@ -1,5 +1,5 @@
-import { Icon } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 import { LinkButton } from "@/components/link-button";
 
 type Tier = {
@@ -17,10 +17,12 @@ const tiers: Tier[] = [
     name: "Free",
     price: "$0",
     priceNote: "No card needed",
-    summary: "For an engineer checking alternates on a real parts list.",
+    summary: "For an engineer who owns a product end to end.",
     cta: "Start free",
     includes: [
       "3 members",
+      "Projects with a standards map and clause checks",
+      "Design review findings and evaluation plan",
       "Part comparison on your Anthropic key",
       "Electronic, mechanical and miscellaneous parts",
       "Up to 4 candidates per comparison",
@@ -31,11 +33,12 @@ const tiers: Tier[] = [
     name: "Team",
     price: "Per seat",
     priceNote: "Amount set before launch",
-    summary: "For teams that replace parts in production boards every month.",
+    summary: "For teams where a second engineer reviews findings and approves parts.",
     cta: "Start free",
     featured: true,
     includes: [
       "Unlimited members",
+      "Reviewer and approver roles",
       "2,000 lines per parts list",
       "Comparison sheet download (CSV)",
       "Cost comparison for value engineering",
@@ -61,6 +64,17 @@ const tiers: Tier[] = [
 
 type Cell = boolean | string;
 const comparison: { group: string; rows: { label: string; values: [Cell, Cell, Cell] }[] }[] = [
+  {
+    group: "Standards and review",
+    rows: [
+      { label: "Standards map by category and market", values: [true, true, true] },
+      { label: "Clause checks linked to findings and evaluations", values: [true, true, true] },
+      { label: "Design review findings with waiver reasons", values: [true, true, true] },
+      { label: "Evaluation plan with overrides", values: [true, true, true] },
+      { label: "Parts approval board", values: [true, true, true] },
+      { label: "Separate reviewer and approver", values: [false, true, true] },
+    ],
+  },
   {
     group: "Part comparison",
     rows: [
@@ -90,7 +104,7 @@ const comparison: { group: string; rows: { label: string; values: [Cell, Cell, C
       { label: "Design brief with required-field checks", values: [true, true, true] },
       { label: "Runs on your OpenAI or Astra key", values: [true, true, true] },
       {
-        label: "Revuu fee per run",
+        label: "DesignProof fee per run",
         values: ["Set before launch", "Set before launch", "Set before launch"],
       },
     ],
@@ -109,6 +123,10 @@ const comparison: { group: string; rows: { label: string; values: [Cell, Cell, C
 
 const faqs = [
   {
+    q: "Does DesignProof certify my product?",
+    a: "No. DesignProof is not a certification body. It suggests standards, clauses and evaluations to check, and every suggestion must be verified against the official standard text with your test house or notified body.",
+  },
+  {
     q: "When will Team and Business prices be set?",
     a: "Before public launch. Until then, every workspace runs on the Free limits, and we will tell you the price before anything is charged.",
   },
@@ -118,15 +136,15 @@ const faqs = [
   },
   {
     q: "What does a hardware design run cost?",
-    a: "The model cost is on your OpenAI or Astra bill. Any Revuu fee per run is set before launch. Before you confirm a run, Revuu shows its prompt size and risks.",
+    a: "The model cost is on your OpenAI or Astra bill. Any DesignProof fee per run is set before launch. Before you confirm a run, DesignProof shows its prompt size and risks.",
   },
   {
     q: "Why does a design run only once?",
-    a: "Runs are expensive. Revuu collects the whole brief and refuses to run until the fields your outputs need are filled, so the first result can be used. To change the brief, start a new design.",
+    a: "Runs are expensive. DesignProof collects the whole brief and refuses to run until the fields your outputs need are filled, so the first result can be used. To change the brief, start a new design.",
   },
   {
     q: "Where do our keys go?",
-    a: "To Secret Manager on Revuu's server. They never reach the browser and are never logged. Key storage is not live yet in the demo workspace.",
+    a: "To Secret Manager on DesignProof's server. They never reach the browser and are never logged. Key storage is not live yet in the demo workspace.",
   },
 ];
 
@@ -142,8 +160,9 @@ export function PricingPage() {
             Start free. Pay per seat when the team grows.
           </h1>
           <p className="text-body-lg text-ink-muted">
-            Plans cover part comparison. Model usage is billed to your own keys. Team and Business
-            prices are set before launch, and you will see them before anything is charged.
+            Plans cover projects, standards maps, design review, parts approval and evaluation
+            plans. Model usage is billed to your own keys. Team and Business prices are set before
+            launch, and you will see them before anything is charged.
           </p>
         </div>
       </section>

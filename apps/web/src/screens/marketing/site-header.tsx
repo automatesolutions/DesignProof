@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { IconButton } from "@revuu/ui/components/button";
-import { RevuuLogo } from "@revuu/ui/components/logo";
-import { cn } from "@revuu/ui/lib/cn";
+import { IconButton } from "@designproof/ui/components/button";
+import { DesignProofLogo } from "@designproof/ui/components/logo";
+import { cn } from "@designproof/ui/lib/cn";
 import { LinkButton } from "@/components/link-button";
 
 const links = [
-  { href: "/#why", label: "Why Revuu" },
-  { href: "/#compare", label: "Part comparison" },
+  { href: "/#standards", label: "Standards" },
+  { href: "/#review", label: "Review and approval" },
+  { href: "/#evaluations", label: "Evaluations" },
   { href: "/#design", label: "Hardware design" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -33,8 +34,8 @@ export function SiteHeader({ current: currentProp }: { current?: "home" | "prici
   return (
     <header className="relative z-30 bg-canvas">
       <div className="mx-auto flex h-16 max-w-content items-center gap-8 px-6 lg:px-12">
-        <Link href="/" aria-label="Revuu home" className="rounded-sm">
-          <RevuuLogo />
+        <Link href="/" aria-label="DesignProof home" className="rounded-sm">
+          <DesignProofLogo />
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">

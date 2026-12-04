@@ -34,15 +34,21 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as CreateBody;
   } catch {
-    return Response.json({ error: "Revuu could not read the confirmed columns." }, { status: 400 });
+    return Response.json(
+      { error: "DesignProof could not read the confirmed columns." },
+      { status: 400 },
+    );
   }
   const { sheet } = body;
   if (!sheet || !Array.isArray(sheet.headers) || !Array.isArray(sheet.rows)) {
-    return Response.json({ error: "Revuu could not read the confirmed columns." }, { status: 400 });
+    return Response.json(
+      { error: "DesignProof could not read the confirmed columns." },
+      { status: 400 },
+    );
   }
   if (sheet.rows.length > maxRows) {
     return Response.json(
-      { error: `Revuu reads up to ${maxRows.toLocaleString("en-US")} lines per list.` },
+      { error: `DesignProof reads up to ${maxRows.toLocaleString("en-US")} lines per list.` },
       { status: 413 },
     );
   }

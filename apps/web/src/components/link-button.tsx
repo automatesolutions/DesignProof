@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { buttonVariants, type ButtonVariants } from "@revuu/ui/components/button";
-import { Icon, type IconName } from "@revuu/ui/components/icon";
-import { cn } from "@revuu/ui/lib/cn";
+import { buttonVariants, type ButtonVariants } from "@designproof/ui/components/button";
+import { Icon, type IconName } from "@designproof/ui/components/icon";
+import { cn } from "@designproof/ui/lib/cn";
 
 type LinkButtonProps = React.ComponentProps<typeof Link> &
   ButtonVariants & { icon?: IconName; iconRight?: IconName };

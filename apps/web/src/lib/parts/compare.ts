@@ -1,4 +1,4 @@
-import type { Lifecycle } from "@revuu/ui/components/status-chip";
+import type { Lifecycle } from "@designproof/ui/components/status-chip";
 import { vendorKey } from "./lines";
 import type { Category, VendorContact } from "./types";
 import { sameSpec, type SpecValue } from "./units";

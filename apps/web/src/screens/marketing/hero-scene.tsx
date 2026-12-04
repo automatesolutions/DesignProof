@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { loadGsap } from "@/lib/gsap";
-import { Icon } from "@revuu/ui/components/icon";
-import { LifecycleBadge } from "@revuu/ui/components/status-chip";
-import { cn } from "@revuu/ui/lib/cn";
+import { Icon } from "@designproof/ui/components/icon";
+import { LifecycleBadge } from "@designproof/ui/components/status-chip";
+import { cn } from "@designproof/ui/lib/cn";
 import { FitTag } from "@/screens/app/parts/parts-ui";
 
 const steps = [
@@ -17,12 +17,12 @@ const steps = [
     body: "Electronic, mechanical or miscellaneous parts that could replace it.",
   },
   {
-    title: "Get a judgement for each",
-    body: "Drop-in, Rework or Not acceptable, with every spec difference marked and the checks to run.",
+    title: "Get a judgement, then request approval",
+    body: "Drop-in, Rework or Not acceptable, with every difference marked and the checks to run. The approver records the decision.",
   },
   {
-    title: "Brief a new design",
-    body: "Fill one brief, and Revuu checks it is complete before a single schematic, PCB and enclosure run.",
+    title: "Brief a new design from its standards",
+    body: "Start from the category and standards, fill one brief, and DesignProof checks it is complete before a single run.",
   },
 ];
 
@@ -163,7 +163,7 @@ export function HeroScene() {
         <div className="mx-auto grid w-full max-w-wide grid-cols-[minmax(0,1fr)] gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:items-center lg:gap-16 lg:px-12">
           <ol
             className="order-2 grid content-center gap-1 lg:order-1"
-            aria-label="How Revuu compares parts and briefs a design"
+            aria-label="How DesignProof approves parts and briefs a design"
           >
             {steps.map((step, i) => (
               <li
@@ -191,7 +191,7 @@ export function HeroScene() {
 
           <figure
             className="order-1 lg:order-2"
-            aria-label="Revuu comparing the original part Q3 with three candidates, beside a hardware design brief"
+            aria-label="DesignProof comparing the original part Q3 with three candidates, beside a hardware design brief"
           >
             <div className="overflow-hidden rounded-lg bg-raised shadow-[0_0_0_1px_var(--color-hairline),0_24px_48px_-24px_rgb(15_17_21/0.25)]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-hairline bg-surface px-4 py-3">

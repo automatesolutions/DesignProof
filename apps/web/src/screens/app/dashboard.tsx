@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { Avatar } from "@revuu/ui/components/avatar";
-import { Button } from "@revuu/ui/components/button";
-import { Icon } from "@revuu/ui/components/icon";
-import { EmptyState, ErrorState, LoadingRegion, Skeleton } from "@revuu/ui/components/states";
-import { LifecycleBadge, StatusChip } from "@revuu/ui/components/status-chip";
-import { cn } from "@revuu/ui/lib/cn";
+import { Avatar } from "@designproof/ui/components/avatar";
+import { Button } from "@designproof/ui/components/button";
+import { Icon } from "@designproof/ui/components/icon";
+import { EmptyState, ErrorState, LoadingRegion, Skeleton } from "@designproof/ui/components/states";
+import { LifecycleBadge, StatusChip } from "@designproof/ui/components/status-chip";
+import { cn } from "@designproof/ui/lib/cn";
 import { EmptyBoardIllustration } from "@/components/illustrations";
 import { LinkButton } from "@/components/link-button";
 import { activity, needsAlternate, partAlerts, partsLists } from "@/fixtures/dashboard";
 import { findAlternates, findRecord, vendorRecords } from "@/fixtures/parts/records";
 import { compareAlternates, fits } from "@/lib/parts/compare";
 import { categoryLabel } from "@/lib/parts/types";
+import { DashboardProjects } from "./dashboard-projects";
 import { FitTag } from "./parts/parts-ui";
 
 /** Open comparisons in the demo workspace, computed from the demo part records. */
@@ -63,7 +64,7 @@ export function Dashboard({ state = "default" }: { state?: DashboardState }) {
         <ErrorState
           headingLevel="h2"
           title="The dashboard didn't load"
-          description="Revuu lost contact with the workspace database. Your parts lists are safe. Revuu retries in 30 seconds."
+          description="DesignProof lost contact with the workspace database. Your parts lists are safe. DesignProof retries in 30 seconds."
           detail="503 · request 4c1e7a · 09:41"
           action={
             <Button size="sm" icon="refresh-cw">
@@ -83,6 +84,7 @@ function DashboardContent({ stale }: { stale: boolean }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6">
+        <DashboardProjects />
         <section aria-labelledby="open-title" className={panel}>
           <PanelHeader
             id="open-title"
@@ -97,7 +99,12 @@ function DashboardContent({ stale }: { stale: boolean }) {
               </Link>
             }
           />
-          <div role="region" aria-labelledby="open-title" tabIndex={0} className="overflow-x-auto">
+          <div
+            role="region"
+            aria-labelledby="open-title"
+            tabIndex={0}
+            className="relative overflow-x-auto"
+          >
             <table className="w-full min-w-[42rem] text-ui">
               <thead>
                 <tr className="border-y border-hairline bg-surface text-left text-caption text-ink-muted">
@@ -157,7 +164,7 @@ function DashboardContent({ stale }: { stale: boolean }) {
             title="Parts that need an alternate"
             meta={`${needsAlternate.length} parts`}
           />
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[42rem] text-ui">
               <thead>
                 <tr className="border-y border-hairline bg-surface text-left text-caption text-ink-muted">
@@ -228,7 +235,12 @@ function DashboardContent({ stale }: { stale: boolean }) {
               </Link>
             }
           />
-          <div role="region" aria-labelledby="lists-title" tabIndex={0} className="overflow-x-auto">
+          <div
+            role="region"
+            aria-labelledby="lists-title"
+            tabIndex={0}
+            className="relative overflow-x-auto"
+          >
             <table className="w-full min-w-[44rem] text-ui">
               <thead>
                 <tr className="border-y border-hairline bg-surface text-left text-caption text-ink-muted">
@@ -311,8 +323,8 @@ function DashboardContent({ stale }: { stale: boolean }) {
                 className="flex items-start gap-2 rounded-md bg-status-warning-bg px-3 py-2 text-caption font-medium text-status-warning"
               >
                 <Icon name="wifi-off" className="mt-px size-3.5" />
-                Vendor records didn’t refresh. Lifecycle below is from 06:40. Revuu retries in 2
-                minutes.
+                Vendor records didn’t refresh. Lifecycle below is from 06:40. DesignProof retries in
+                2 minutes.
               </p>
             </div>
           ) : null}

@@ -1,4 +1,4 @@
-# Revuu web app for Cloud Run. Build from the repo root.
+# DesignProof web app for Cloud Run. Build from the repo root.
 FROM node:22-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable && corepack prepare pnpm@9.12.0 --activate

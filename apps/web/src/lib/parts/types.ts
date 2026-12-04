@@ -20,7 +20,7 @@ export type PartField =
   | "vendorPhone"
   | "vendorUrl";
 
-/** Which file column (by index) feeds each Revuu field. null = not mapped. */
+/** Which file column (by index) feeds each DesignProof field. null = not mapped. */
 export type ColumnMapping = Record<PartField, number | null>;
 
 /** A parsed sheet: the first row is the header row, every cell is text. */

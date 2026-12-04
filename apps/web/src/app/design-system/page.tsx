@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { color } from "@revuu/ui/tokens";
-import { Avatar, AvatarStack } from "@revuu/ui/components/avatar";
-import { Button, IconButton } from "@revuu/ui/components/button";
-import { Card, CardHeader } from "@revuu/ui/components/card";
-import { Field, Input, Select, Textarea } from "@revuu/ui/components/field";
-import { RevuuLogo, RevuuMark } from "@revuu/ui/components/logo";
-import { EmptyState, ErrorState, LoadingRegion, Skeleton } from "@revuu/ui/components/states";
-import { LifecycleBadge, StatusChip, type Status } from "@revuu/ui/components/status-chip";
+import { color } from "@designproof/ui/tokens";
+import { Avatar, AvatarStack } from "@designproof/ui/components/avatar";
+import { Button, IconButton } from "@designproof/ui/components/button";
+import { Card, CardHeader } from "@designproof/ui/components/card";
+import { Field, Input, Select, Textarea } from "@designproof/ui/components/field";
+import { DesignProofLogo, DesignProofMark } from "@designproof/ui/components/logo";
+import { EmptyState, ErrorState, LoadingRegion, Skeleton } from "@designproof/ui/components/states";
+import { LifecycleBadge, StatusChip, type Status } from "@designproof/ui/components/status-chip";
+import {
+  ApplicabilityChip,
+  FindingStatusChip,
+  SeverityChip,
+  StandardsNotice,
+  SuggestionChip,
+} from "@/screens/app/projects/project-chips";
 import { BomTable } from "@/components/bom-table";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { bomLines } from "@/fixtures/bom";
@@ -58,7 +65,7 @@ export default function DesignSystemPage() {
       <header className="sticky top-0 z-20 border-b border-hairline bg-canvas/95">
         <div className="mx-auto flex h-14 max-w-wide items-center justify-between gap-4 px-6">
           <div className="flex items-center gap-3">
-            <RevuuLogo className="h-6" />
+            <DesignProofLogo className="h-6" />
             <span className="text-ui text-ink-muted">Design system</span>
           </div>
           <ThemeToggle />
@@ -68,7 +75,7 @@ export default function DesignSystemPage() {
       <main className="mx-auto grid max-w-wide gap-16 px-6 py-12">
         <section aria-labelledby="ds-intro" className="grid max-w-prose gap-3">
           <h1 id="ds-intro" className="text-headline">
-            Revuu design system
+            DesignProof design system
           </h1>
           <p className="text-body-lg text-ink-muted">
             Every primitive in one place, in the theme you pick above. Tokens live in{" "}
@@ -86,8 +93,9 @@ export default function DesignSystemPage() {
         <Section
           id="status"
           title="Status chips"
-          description="Status always pairs a word and an icon with the color. Switch the theme above to check the dark set."
+          description="Status always pairs a word and an icon with the color. Switch the theme above to check the dark set. The second row holds standard applicability, finding severity and status, and evaluation suggestions."
         >
+          <StandardsNotice />
           <div className="grid gap-4 md:grid-cols-2">
             {(["canvas", "raised"] as const).map((surface) => (
               <div
@@ -103,6 +111,20 @@ export default function DesignSystemPage() {
                 <div className="flex flex-wrap gap-2">
                   {statuses.map((s) => (
                     <StatusChip key={s} status={s} size="sm" />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(["applicable", "maybe", "not_applicable"] as const).map((v) => (
+                    <ApplicabilityChip key={v} value={v} />
+                  ))}
+                  {(["error", "warning", "note"] as const).map((v) => (
+                    <SeverityChip key={v} value={v} size="md" />
+                  ))}
+                  {(["open", "waived", "resolved"] as const).map((v) => (
+                    <FindingStatusChip key={v} value={v} size="md" />
+                  ))}
+                  {(["needed", "deferred", "not_needed", "pending"] as const).map((v) => (
+                    <SuggestionChip key={v} value={v} size="md" />
                   ))}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -235,7 +257,7 @@ export default function DesignSystemPage() {
                 <Avatar name="Mara Lin" size="sm" />
                 <Avatar name="Theo Okafor" />
                 <Avatar name="Ana Reyes" size="lg" />
-                <RevuuMark className="size-8 text-ink" />
+                <DesignProofMark className="size-8 text-ink" />
               </div>
             </Card>
           </div>
@@ -245,7 +267,7 @@ export default function DesignSystemPage() {
           <div className="grid gap-4 lg:grid-cols-3">
             <EmptyState
               title="No parts list yet."
-              description="Import a CSV or Excel file. You confirm the columns before Revuu creates any part."
+              description="Import a CSV or Excel file. You confirm the columns before DesignProof creates any part."
               action={
                 <Button variant="primary" icon="upload">
                   Import parts list
